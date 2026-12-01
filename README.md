@@ -95,7 +95,7 @@ Question types: single choice, multiple choice, true or false, put in order, and
 ## Why one web page, not a video
 
 - **Plays anywhere.** Any current browser, on a laptop or a phone, online or offline from a download. Nothing to install and no player licence.
-- **Sharp and small.** Scenes are drawn in SVG, so text stays crisp on a projector or a phone. The four-part narrated module above is 1.6 MB; the captioned clear desk module is 141 KB.
+- **Sharp and small.** Scenes are drawn in SVG, so text stays crisp on a projector or a phone. The four-part narrated module above is 1.1 MB; the captioned clear desk module is 141 KB.
 - **Interactive and tracked.** It is software, not footage, so learners try, answer, branch and get scored, and the LMS gets the results.
 - **Easy to change.** The lesson's source is inside the page. Attach any page to Cowork, say what changed, and get the next version with a list of changes. No lost project files and no re-edit fees.
 - **Accessible by design.** Captions on by default, a transcript, full keyboard use, visible focus, reduced motion and no drag and drop. Every build checks text contrast and caption speed.
