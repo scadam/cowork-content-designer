@@ -1,0 +1,380 @@
+{
+ "id": "record-support-need-walkthrough",
+ "version": "1",
+ "title": "Record a support need in CaseView",
+ "kicker": "Software walkthrough · illustrative system",
+ "brand": "capita",
+ "lang": "en-GB",
+ "audience": "Customer service colleagues on regulated client contracts (contact centre, collections, customer care)",
+ "objectives": [
+  {
+   "id": "o4",
+   "text": "Recording a support need"
+  }
+ ],
+ "sources": [
+  {
+   "title": "FCA FG21/1, Guidance for firms on the fair treatment of vulnerable customers",
+   "date": "February 2021, page updated July 2026",
+   "url": "https://www.fca.org.uk/publications/finalised-guidance/guidance-firms-fair-treatment-vulnerable-customers"
+  },
+  {
+   "title": "The TEXAS drill (Money Advice Trust and Royal College of Psychiatrists), as described by Zurich Intermediary",
+   "date": "July 2019",
+   "url": "https://www.zurichintermediary.co.uk/advice-matters/how-to-identify-and-help-vulnerable-clients"
+  }
+ ],
+ "credits": "Illustrative sample made with Copilot Cowork for Capita Learning and Development. Based on public FCA guidance (FG21/1) and the TEXAS drill. Mr Hughes and the CaseView system are invented. Not approved Capita training.",
+ "certNote": "Illustrative sample. Not approved Capita training.",
+ "settings": {
+  "captions": true,
+  "music": false,
+  "navigation": "free",
+  "review": true
+ },
+ "pronounce": {
+  "FCA": "F C A",
+  "TEXAS": "Texas",
+  "CaseView": "Case View",
+  "eXplicit": "explicit"
+ },
+ "narration": {
+  "voice": "en-GB-AdaMultilingualNeural",
+  "synthetic": true,
+  "tempo": 0.94
+ },
+ "parts": [
+  {
+   "id": "show",
+   "kind": "walkthrough",
+   "title": "Show me: record a support need",
+   "kicker": "Software walkthrough",
+   "intro": "Practise recording a support need in CaseView, an illustrative case system. Watch it first, try it with hints, then test yourself.",
+   "modes": [
+    "watch",
+    "try",
+    "test"
+   ],
+   "passMark": 80,
+   "objective": "o4",
+   "done": "You recorded the support need with consent. Now test yourself without hints.",
+   "watchIntro": {
+    "kind": "title",
+    "kicker": "Show me · CaseView (illustrative system)",
+    "heading": "Record a support need",
+    "sub": "Six steps, once the customer has agreed.",
+    "headAt": 0.3,
+    "subAt": "s1+0.8",
+    "say": "Here's how to record a support need in CaseView. It takes six steps, once the customer has agreed."
+   },
+   "watchEnd": {
+    "kind": "end",
+    "kicker": "Done",
+    "heading": "Recorded once, with consent",
+    "items": [
+     "Driver: life event",
+     "Consent confirmed before saving",
+     "Support agreed, and visible to the whole team"
+    ],
+    "itemAt": [
+     "s1+0.3",
+     "s1+1.3",
+     "s1+2.3"
+    ],
+    "say": "That's it. The need is recorded once, with his consent, and the support is visible to anyone who picks up his case."
+   },
+   "ui": {
+    "app": "CaseView",
+    "window": "CaseView · Case 48213",
+    "accent": "#2F5FD0",
+    "search": "Search cases and customers",
+    "nav": [
+     "Home",
+     "Cases",
+     "Customers",
+     "Reports",
+     "Settings"
+    ],
+    "activeNav": "Cases",
+    "start": "summary",
+    "views": {
+     "summary": {
+      "header": "Case 48213 · Mr David Hughes",
+      "chips": [
+       "Collections",
+       "Payment missed"
+      ],
+      "tabs": [
+       "Summary",
+       "Contact log",
+       "Support needs",
+       "Documents"
+      ],
+      "activeTab": "Summary",
+      "columns": 2,
+      "blocks": [
+       {
+        "type": "kv",
+        "col": 1,
+        "title": "Customer",
+        "rows": [
+         [
+          "Name",
+          "Mr David Hughes"
+         ],
+         [
+          "Customer since",
+          "2014"
+         ],
+         [
+          "Account",
+          "•••• 4821"
+         ],
+         [
+          "Preferred contact",
+          "Phone"
+         ]
+        ]
+       },
+       {
+        "type": "alert",
+        "col": 1,
+        "tone": "warning",
+        "text": "Payment of £86.40 missed on 3 March"
+       },
+       {
+        "type": "notes",
+        "col": 2,
+        "title": "Contact log",
+        "items": [
+         [
+          "Today 10:42 · Inbound call",
+          "Customer called about the missed payment"
+         ],
+         [
+          "4 March · Letter",
+          "Arrears letter sent"
+         ],
+         [
+          "3 March · System",
+          "Direct debit returned unpaid"
+         ]
+        ]
+       }
+      ]
+     },
+     "needs": {
+      "header": "Case 48213 · Mr David Hughes",
+      "chips": [
+       "Collections",
+       "Payment missed"
+      ],
+      "tabs": [
+       "Summary",
+       "Contact log",
+       "Support needs",
+       "Documents"
+      ],
+      "activeTab": "Support needs",
+      "columns": 2,
+      "blocks": [
+       {
+        "type": "form",
+        "col": 1,
+        "id": "needForm",
+        "title": "Add a support need",
+        "fields": [
+         {
+          "id": "driver",
+          "label": "Driver",
+          "kind": "select",
+          "placeholder": "Choose…",
+          "options": [
+           "Health",
+           "Life event",
+           "Resilience",
+           "Capability"
+          ]
+         },
+         {
+          "id": "detail",
+          "label": "What the customer told you",
+          "kind": "text",
+          "placeholder": "Brief and factual"
+         },
+         {
+          "id": "consent",
+          "label": "Customer gave explicit consent to record this",
+          "kind": "checkbox"
+         },
+         {
+          "id": "support",
+          "label": "Support agreed",
+          "kind": "select",
+          "placeholder": "Choose…",
+          "options": [
+           "Pause collection activity for 30 days",
+           "Send letters in large print",
+           "Call back at an agreed time",
+           "Refer to the specialist support team"
+          ]
+         }
+        ]
+       },
+       {
+        "type": "buttons",
+        "col": 1,
+        "items": [
+         {
+          "id": "save",
+          "text": "Save support need",
+          "style": "primary"
+         },
+         {
+          "id": "cancel",
+          "text": "Cancel"
+         }
+        ]
+       },
+       {
+        "type": "kv",
+        "col": 2,
+        "title": "Support needs on this case",
+        "perRow": 1,
+        "rows": [
+         [
+          "Recorded",
+          "None yet"
+         ],
+         [
+          "Review due",
+          "Not set"
+         ]
+        ]
+       },
+       {
+        "type": "text",
+        "col": 2,
+        "text": "Record only what the customer has agreed to. They should not have to tell their story twice."
+       }
+      ]
+     },
+     "saved": {
+      "header": "Case 48213 · Mr David Hughes",
+      "chips": [
+       "Collections",
+       "Support need"
+      ],
+      "tabs": [
+       "Summary",
+       "Contact log",
+       "Support needs",
+       "Documents"
+      ],
+      "activeTab": "Support needs",
+      "columns": 2,
+      "blocks": [
+       {
+        "type": "kv",
+        "col": 1,
+        "title": "Support need recorded",
+        "perRow": 1,
+        "rows": [
+         [
+          "Driver",
+          "Life event"
+         ],
+         [
+          "Support",
+          "Pause collection activity for 30 days"
+         ],
+         [
+          "Consent",
+          "Given today, 10:46"
+         ],
+         [
+          "Review due",
+          "In 30 days"
+         ]
+        ]
+       },
+       {
+        "type": "text",
+        "col": 2,
+        "text": "Visible to everyone working on this case. Review it on the due date, or sooner if things change."
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "id": "open",
+     "say": "Mr Hughes has agreed that you can record his situation. Open the Support needs tab.",
+     "prompt": "Open the Support needs tab.",
+     "target": "tab:Support needs",
+     "action": "click",
+     "then": {
+      "view": "needs"
+     },
+     "hint": "The tabs run along the top of the case."
+    },
+    {
+     "id": "driver",
+     "say": "Choose the driver. A bereavement is a life event.",
+     "prompt": "Choose the driver for a bereavement.",
+     "target": "field:driver",
+     "action": "select",
+     "value": "Life event",
+     "hint": "A bereavement is one of the life events."
+    },
+    {
+     "id": "detail",
+     "say": "Describe what he told you, briefly and factually.",
+     "prompt": "Describe what he told you, briefly and factually.",
+     "target": "field:detail",
+     "action": "type",
+     "value": "Wife died in March. Finds phone calls hard.",
+     "accept": "any",
+     "min": 8,
+     "hint": "Keep it short and factual, in his words."
+    },
+    {
+     "id": "consent",
+     "say": "Tick to confirm he gave explicit consent. Never save before he has.",
+     "prompt": "Confirm that he gave explicit consent.",
+     "target": "field:consent",
+     "action": "check",
+     "note": "Explain how it will be used, then ask.",
+     "hint": "Look for the consent tick box under the description."
+    },
+    {
+     "id": "support",
+     "say": "Select the support you agreed: a thirty-day pause on collection activity.",
+     "prompt": "Select the support you agreed: a 30-day pause.",
+     "target": "field:support",
+     "action": "select",
+     "value": "Pause collection activity for 30 days",
+     "hint": "Open Support agreed and pick the pause."
+    },
+    {
+     "id": "save",
+     "say": "Save the support need, so nobody has to ask him again.",
+     "prompt": "Save the support need.",
+     "target": "button:save",
+     "action": "click",
+     "then": {
+      "view": "saved",
+      "toast": "Support need saved · visible to everyone on this case"
+     },
+     "hint": "The blue button under the form."
+    }
+   ]
+  }
+ ],
+ "checks": [
+  "The support options in the walkthrough and the call (a 30-day pause on collection activity, large-print letters, call-backs, referral to a specialist team) are examples: replace them with the options available on the client contract.",
+  "CaseView is an invented system. Rebuild the walkthrough from screenshots of the case system advisers actually use, with its real labels.",
+  "Synthetic narration is switched on to show the option. Capita Brand to confirm whether synthetic voices may be used for internal learning."
+ ]
+}

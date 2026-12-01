@@ -1,0 +1,82 @@
+{
+ "name": "Capita",
+ "source": "Capita Brand Guidelines, Version 3, March 2022 (public PDF on capita.com): primary navy #02083C, cyan #00FFFF and white; Helvetica, else Arial; calibration bar; flat components with sharp corners; cyan for focus; captions on every video; animation on the dark blue with cyan and white for specific points. Confirm with Capita Brand before anything is published outside L&D.",
+ "font": "Helvetica, Arial, sans-serif",
+ "radius": 0,
+ "stroke": 2,
+ "device": "calibration",
+ "transition": "calibration",
+ "surfaces": {
+  "brand": {
+   "bg": "#02083C",
+   "ink": "#FFFFFF",
+   "muted": "#BDBFD1",
+   "focus": "#00FFFF",
+   "focusInk": "#02083C",
+   "line": "#282D59",
+   "card": "#0B1350",
+   "cardInk": "#FFFFFF"
+  },
+  "light": {
+   "bg": "#FFFFFF",
+   "ink": "#02083C",
+   "muted": "#4F5377",
+   "focus": "#00FFFF",
+   "focusInk": "#02083C",
+   "line": "#BDBFD1",
+   "card": "#F2F3F7",
+   "cardInk": "#02083C"
+  },
+  "accent": {
+   "bg": "#00FFFF",
+   "ink": "#02083C",
+   "muted": "#02083C",
+   "focus": "#02083C",
+   "focusInk": "#FFFFFF",
+   "line": "#02083C",
+   "card": "#FFFFFF",
+   "cardInk": "#02083C"
+  }
+ },
+ "page": "#E9EAF0",
+ "chrome": {
+  "bg": "#02083C",
+  "ink": "#FFFFFF",
+  "muted": "#BDBFD1",
+  "line": "#4F5377",
+  "accent": "#00FFFF",
+  "accentInk": "#02083C",
+  "focusRing": "#00FFFF",
+  "focusGlow": "#02083C"
+ },
+ "panel": {
+  "ink": "#02083C",
+  "muted": "#4F5377",
+  "line": "#80839D",
+  "accent": "#00FFFF",
+  "accentInk": "#02083C",
+  "select": "#E6FFFF"
+ },
+ "caption": {
+  "bg": "#02083C",
+  "ink": "#FFFFFF"
+ },
+ "ok": "#0E8036",
+ "bad": "#D93C3D",
+ "secondary": "#9B62C3",
+ "logo": null,
+ "rules": [
+  "Navy for title, section and end scenes; white for story and teaching scenes; cyan only to show focus, never as text on white.",
+  "One secondary colour per piece at most, and only in charts or diagrams (no more than a fifth of the piece).",
+  "Line icons on a 24 px grid with 2 px strokes, sharp corners and 45 or 90 degree lines; real people and real situations, no quirky metaphors.",
+  "Captions on every film, with a control to turn them off; a transcript on the page.",
+  "Never redraw the Capita logo: use only the approved artwork file from the DAM, at least 130 px wide, with clear space equal to the height of its C. With no file, leave the logo out.",
+  "Do not imitate the official animated intro, outro or lower-third templates; use the approved files or leave them out.",
+  "Voice: the 2022 guidelines say voiceovers come from agency artists. A synthetic voice for internal learning needs Brand's agreement; otherwise use captions only or a recorded voice."
+ ],
+ "voice": {
+  "default": "off",
+  "voice": "en-GB-AdaMultilingualNeural",
+  "rule": "Capita's 2022 brand guidelines say voiceovers come from agency artists. Build with captions only unless the user asks for narration; when narration is synthetic, say that Capita Brand should agree it before wide release."
+ }
+}

@@ -1,0 +1,494 @@
+{
+ "id": "clear-desk-clear-screen",
+ "version": "1",
+ "title": "Clear desk and clear screen",
+ "kicker": "New starter essentials",
+ "brand": "capita",
+ "lang": "en-GB",
+ "audience": "New starters: colleagues, contractors and agency staff",
+ "objectives": [
+  {
+   "id": "o1",
+   "text": "Keep your screen locked and private"
+  },
+  {
+   "id": "o2",
+   "text": "Keep paper, printing and passwords secure"
+  },
+  {
+   "id": "o3",
+   "text": "Report a suspected incident within 1 hour"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Clear desk and clear screen standard (illustrative, for testing only), Information Security, version 3",
+   "date": "Version 3, no date given"
+  }
+ ],
+ "credits": "Draft made with Copilot Cowork for Learning and Development. Based only on the Clear desk and clear screen standard (illustrative), version 3. People and situations are invented. Illustrative: not yet approved.",
+ "certNote": "Illustrative draft based on the Clear desk and clear screen standard, version 3. Not yet approved.",
+ "settings": {
+  "captions": true,
+  "music": false,
+  "navigation": "free",
+  "review": true
+ },
+ "completion": {
+  "require": [
+   "film",
+   "check"
+  ]
+ },
+ "parts": [
+  {
+   "id": "film",
+   "kind": "film",
+   "title": "Watch: clear desk, clear screen",
+   "scenes": [
+    {
+     "id": "intro",
+     "kind": "title",
+     "kicker": "New starter essentials",
+     "heading": "Clear desk, clear screen",
+     "sub": "Most data incidents start with something simple.",
+     "headAt": 0.4,
+     "subAt": "s1",
+     "say": "Most data incidents start with something simple."
+    },
+    {
+     "id": "screen",
+     "kind": "bullets",
+     "kicker": "Clear screen",
+     "heading": "Keep your screen private",
+     "transition": "calibration",
+     "items": [
+      {
+       "icon": "lock",
+       "text": "Lock it every time you step away",
+       "sub": "Windows key + L",
+       "at": "s1"
+      },
+      {
+       "icon": "clock",
+       "text": "Leave the 5-minute auto-lock on",
+       "at": "s2"
+      },
+      {
+       "icon": "eye",
+       "text": "Keep it out of visitors' view",
+       "sub": "Privacy filter in public areas",
+       "at": "s3"
+      },
+      {
+       "icon": "home",
+       "text": "Family never use your work device",
+       "at": "s4"
+      }
+     ],
+     "say": "Lock your screen with Windows key + L every time you step away. It also locks after 5 minutes, so don't change that. Keep it out of visitors' view, with a privacy filter in public areas. Don't let family use your work device at home."
+    },
+    {
+     "id": "paper",
+     "kind": "cards",
+     "kicker": "Clear desk",
+     "heading": "Paper, printing and passwords",
+     "transition": "wipe",
+     "cols": 4,
+     "cards": [
+      {
+       "icon": "doc",
+       "title": "Clear your desk",
+       "text": "At the end of the day",
+       "at": "s1"
+      },
+      {
+       "icon": "lock",
+       "title": "Locked confidential bins",
+       "text": "Never ordinary bins",
+       "at": "s2"
+      },
+      {
+       "icon": "shield",
+       "title": "Secure print",
+       "text": "Collect it straight away",
+       "at": "s3"
+      },
+      {
+       "icon": "edit",
+       "title": "No written passwords",
+       "text": "Not on paper or sticky notes",
+       "at": "s4"
+      }
+     ],
+     "focus": [
+      {
+       "at": "s1",
+       "i": 0
+      },
+      {
+       "at": "s2",
+       "i": 1
+      },
+      {
+       "at": "s3",
+       "i": 2
+      },
+      {
+       "at": "s4",
+       "i": 3
+      }
+     ],
+     "say": "Clear your desk at the end of the day. Confidential paper goes in locked bins, not ordinary ones. Use secure print and collect it straight away. Never write passwords on paper or sticky notes."
+    },
+    {
+     "id": "report",
+     "kind": "statement",
+     "kicker": "If something goes wrong",
+     "transition": "calibration",
+     "text": "Suspect an incident? Tell the Service Desk within ==1 hour==.",
+     "textAt": 0.4,
+     "focusAt": [
+      "s1+3.8"
+     ],
+     "note": "Even if you're not sure. Don't fix it yourself or delete anything.",
+     "noteAt": "s2",
+     "say": "Report a suspected data incident to the Service Desk within 1 hour, even if unsure. Don't fix it yourself or delete anything."
+    },
+    {
+     "id": "close",
+     "kind": "end",
+     "kicker": "Remember",
+     "heading": "Lock it. Clear it. Report it.",
+     "transition": "calibration",
+     "items": [
+      "Lock your screen every time you step away",
+      "Clear your desk and collect printing straight away",
+      "Report suspected incidents within 1 hour",
+      "Same rules when you work from home"
+     ],
+     "itemAt": [
+      "s1+0.3",
+      "s1+0.9",
+      "s1+1.5",
+      "s2"
+     ],
+     "say": "So: lock it, clear it, report it. The same rules apply at home."
+    }
+   ]
+  },
+  {
+   "id": "check",
+   "kind": "assessment",
+   "title": "Check your understanding",
+   "kicker": "Knowledge check",
+   "intro": "Six questions drawn from a larger bank, with feedback after each one. You need 80% to pass, which is 5 out of 6. If you don't pass, you can review the topics you missed and try again with new questions.",
+   "draw": 6,
+   "passMark": 80,
+   "attempts": 3,
+   "feedback": "immediate",
+   "passText": "You know how to keep desks and screens clear, and what to do if something goes wrong.",
+   "exhausted": "You've used all your attempts. Your result has been recorded.",
+   "objectives": [
+    {
+     "id": "o1",
+     "text": "Keep your screen locked and private"
+    },
+    {
+     "id": "o2",
+     "text": "Keep paper, printing and passwords secure"
+    },
+    {
+     "id": "o3",
+     "text": "Report a suspected incident within 1 hour"
+    }
+   ],
+   "remediation": {
+    "o1": {
+     "part": "film",
+     "scene": "screen",
+     "until": "paper",
+     "label": "Keep your screen locked and private"
+    },
+    "o2": {
+     "part": "film",
+     "scene": "paper",
+     "until": "report",
+     "label": "Keep paper, printing and passwords secure"
+    },
+    "o3": {
+     "part": "film",
+     "scene": "report",
+     "until": "close",
+     "label": "Report a suspected incident within 1 hour"
+    }
+   },
+   "bank": [
+    {
+     "id": "q1",
+     "objective": "o1",
+     "type": "single",
+     "stem": "You're popping to the printer for a minute. What do you do with your screen?",
+     "options": [
+      {
+       "text": "Lock it with Windows key + L before you go.",
+       "correct": true,
+       "why": "Lock your screen every time you step away, even for a moment."
+      },
+      {
+       "text": "Leave it, because it locks itself after 5 minutes.",
+       "why": "The 5-minute lock doesn't replace rule 1: lock it every time you step away, even for a moment."
+      },
+      {
+       "text": "Ask the person next to you to keep an eye on it.",
+       "why": "Lock it yourself every time you step away, even for a moment."
+      },
+      {
+       "text": "Turn the screen to face the wall.",
+       "why": "Positioning stops visitors reading it while you work, but you still lock it every time you step away."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "objective": "o1",
+     "type": "single",
+     "stem": "Your screen keeps locking while you read a long document. What should you do?",
+     "options": [
+      {
+       "text": "Leave the 5-minute auto-lock as it is.",
+       "correct": true,
+       "why": "Your screen locks itself after 5 minutes without activity, and you must not change this setting."
+      },
+      {
+       "text": "Change the auto-lock to 30 minutes.",
+       "why": "Don't change the auto-lock setting."
+      },
+      {
+       "text": "Turn the auto-lock off while you read.",
+       "why": "Don't change the auto-lock setting, even for a short time."
+      },
+      {
+       "text": "Ask a colleague to change it for you.",
+       "why": "The setting must not be changed, whoever does it."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "objective": "o1",
+     "type": "single",
+     "stem": "You're working with customer details in a public area. What does the standard ask you to do?",
+     "options": [
+      {
+       "text": "Position your screen so the public can't read it, and use a privacy filter.",
+       "correct": true,
+       "why": "Position screens so visitors and members of the public can't read them, and use a privacy filter in public areas."
+      },
+      {
+       "text": "Nothing extra, as long as your screen locks after 5 minutes.",
+       "why": "The auto-lock doesn't stop people reading your screen while you're using it."
+      },
+      {
+       "text": "Turn the brightness down so it's harder to read.",
+       "why": "The standard asks you to position the screen and use a privacy filter in public areas."
+      },
+      {
+       "text": "Only work there when a colleague is with you.",
+       "why": "The standard asks you to position the screen and use a privacy filter in public areas."
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "objective": "o1",
+     "type": "single",
+     "stem": "You're working from home and your partner asks to use your work laptop to check something. What do you do?",
+     "options": [
+      {
+       "text": "Say no: family members must not use your work device.",
+       "correct": true,
+       "why": "When you work from home, the same rules apply, and you don't let family members use your work device."
+      },
+      {
+       "text": "Say yes, as long as you lock it again afterwards.",
+       "why": "Locking it afterwards doesn't help. Family members must not use your work device at all."
+      },
+      {
+       "text": "Say yes, but stay with them while they use it.",
+       "why": "Even with you watching, family members must not use your work device."
+      },
+      {
+       "text": "Say yes, because the rules are different at home.",
+       "why": "The same rules apply when you work from home."
+      }
+     ]
+    },
+    {
+     "id": "q5",
+     "objective": "o2",
+     "type": "single",
+     "stem": "It's the end of the day. You have notes with customer details that you no longer need. What do you do with them?",
+     "options": [
+      {
+       "text": "Put them in a locked confidential waste bin.",
+       "correct": true,
+       "why": "Confidential paper goes in the locked confidential waste bins, and nothing personal or confidential is left out at the end of the day."
+      },
+      {
+       "text": "Put them in the ordinary bin under your desk.",
+       "why": "Never put confidential paper in ordinary bins."
+      },
+      {
+       "text": "Leave them in a tidy pile to sort out tomorrow.",
+       "why": "At the end of the day, no paper with personal or confidential information is left out."
+      },
+      {
+       "text": "Tear them up and put them in an ordinary bin.",
+       "why": "Torn or not, confidential paper goes in the locked confidential waste bins, never ordinary bins."
+      }
+     ]
+    },
+    {
+     "id": "q6",
+     "objective": "o2",
+     "type": "single",
+     "stem": "You need to print a letter with a customer's details. What's the right way to do it?",
+     "options": [
+      {
+       "text": "Use secure print and collect it straight away.",
+       "correct": true,
+       "why": "Use secure print, releasing the job at the printer with your badge, and collect your printing straight away."
+      },
+      {
+       "text": "Print it normally and pick it up on your way out.",
+       "why": "Collect printing straight away, and use secure print."
+      },
+      {
+       "text": "Print it normally and ask a colleague to fetch it.",
+       "why": "Use secure print, so the job is released only when you're at the printer with your badge."
+      },
+      {
+       "text": "Print it normally and collect it after your next call.",
+       "why": "Collect printing straight away, and use secure print."
+      }
+     ]
+    },
+    {
+     "id": "q7",
+     "objective": "o2",
+     "type": "truefalse",
+     "stem": "It's fine to keep a password on a sticky note, as long as it's inside a locked drawer.",
+     "answer": false,
+     "why": "Don't write passwords on paper or sticky notes, wherever you keep them."
+    },
+    {
+     "id": "q8",
+     "objective": "o2",
+     "type": "multi",
+     "stem": "You're leaving for the day. Which of these must you do?",
+     "options": [
+      {
+       "text": "Clear any personal or confidential paper off your desk",
+       "correct": true
+      },
+      {
+       "text": "Lock your screen",
+       "correct": true
+      },
+      {
+       "text": "Leave printouts on the printer to collect in the morning"
+      },
+      {
+       "text": "Put confidential paper you don't need in an ordinary bin"
+      }
+     ],
+     "why": "At the end of the day, no personal or confidential paper is left out, and you lock your screen whenever you step away. Collect printing straight away, and put confidential paper only in the locked confidential waste bins."
+    },
+    {
+     "id": "q9",
+     "objective": "o3",
+     "type": "single",
+     "stem": "A visitor stood behind you while customer details were on your screen. You're not sure what they saw. What do you do?",
+     "options": [
+      {
+       "text": "Report it to the Service Desk within 1 hour.",
+       "correct": true,
+       "why": "Report any suspected data incident within 1 hour, even if you're not sure."
+      },
+      {
+       "text": "Nothing, because you're not sure they saw anything.",
+       "why": "Report it even if you're not sure. Reporting quickly limits the harm."
+      },
+      {
+       "text": "Ask the visitor what they saw, then decide.",
+       "why": "Don't try to fix it yourself. Report it to the Service Desk within 1 hour."
+      },
+      {
+       "text": "Mention it at the next monthly clear desk check.",
+       "why": "That's too late. Report suspected incidents to the Service Desk within 1 hour."
+      }
+     ]
+    },
+    {
+     "id": "q10",
+     "objective": "o3",
+     "type": "single",
+     "stem": "You stepped away without locking your screen. When you come back, a file you didn't open is on the screen. What do you do?",
+     "options": [
+      {
+       "text": "Report it to the Service Desk, and don't delete anything.",
+       "correct": true,
+       "why": "Report a suspected incident within 1 hour, even if you're not sure. Don't try to fix it yourself, and don't delete anything."
+      },
+      {
+       "text": "Check your recent files and delete anything that looks wrong.",
+       "why": "Don't delete anything, and don't try to fix it yourself. Report it."
+      },
+      {
+       "text": "Wait to see whether anything else unusual happens.",
+       "why": "Report it within 1 hour, even if you're not sure."
+      },
+      {
+       "text": "Lock your screen now and carry on as normal.",
+       "why": "Locking it now is right, but you still report the suspected incident within 1 hour."
+      }
+     ]
+    },
+    {
+     "id": "q11",
+     "objective": "o3",
+     "type": "truefalse",
+     "stem": "If you think there's been a data incident, try to put it right yourself before you report it.",
+     "answer": false,
+     "why": "Don't try to fix it yourself, and don't delete anything. Report it to the Service Desk within 1 hour."
+    },
+    {
+     "id": "q12",
+     "objective": "o3",
+     "type": "single",
+     "stem": "When should you report a suspected data incident to the Service Desk?",
+     "options": [
+      {
+       "text": "Within 1 hour, even if you're not sure.",
+       "correct": true,
+       "why": "Report within 1 hour, even if you're not sure. Reporting quickly limits the harm."
+      },
+      {
+       "text": "Within 24 hours, once you've checked the facts.",
+       "why": "Don't wait to check: report within 1 hour, even if you're not sure."
+      },
+      {
+       "text": "Only once you're sure something has gone wrong.",
+       "why": "Report it even if you're not sure."
+      },
+      {
+       "text": "At the next monthly clear desk check.",
+       "why": "Monthly checks are separate. Report suspected incidents within 1 hour."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

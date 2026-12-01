@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From brief to live learning: how Capita L&amp;D can create content with Copilot Cowork</title>
+<style>
+:root{--ink:#1B1A2E;--muted:#5B5670;--accent:#6B46B0;--cream:#FFF8F3;--line:#E9DED5;--tint:#F6EEF8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Segoe UI","Segoe UI Web (West European)",system-ui,-apple-system,Arial,sans-serif;font-size:16px;line-height:1.55}
+.bar{height:8px;background:linear-gradient(90deg,#F4364C,#C03BC4 55%,#8661C5)}
+main{max-width:1060px;margin:0 auto;padding:36px 28px 56px}
+.kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 10px}
+h1{font-size:38px;line-height:1.15;margin:0 0 14px;font-weight:700}
+.lead{font-size:20px;line-height:1.5;margin:0 0 8px;max-width:900px}
+.byline{color:var(--muted);font-size:14px;margin:12px 0 0}
+h2{font-size:26px;margin:44px 0 6px;display:flex;align-items:center;gap:14px}
+h2 .n{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#F4364C,#8661C5);color:#fff;font-size:18px;display:grid;place-items:center}
+h2+p.sub{color:var(--muted);margin:0 0 16px}
+h3{font-size:18px;margin:22px 0 6px}
+p{margin:0 0 12px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);margin:8px 0 16px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
+th{background:var(--tint);font-weight:700}
+td:first-child{font-weight:600;width:22%}
+td em{color:var(--muted);font-style:normal}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;font-size:15px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+.steps li{counter-increment:s;position:relative;padding:4px 0 10px 48px;min-height:40px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:2px;width:32px;height:32px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);font-weight:700;display:grid;place-items:center}
+.callout{background:#fff;border-left:6px solid var(--accent);padding:14px 18px;margin:14px 0;border-radius:0 12px 12px 0}
+.formula{font-family:Consolas,"Cascadia Mono",monospace;background:#fff;border:1px dashed var(--accent);padding:12px 16px;border-radius:10px;font-size:15px}
+ul{margin:4px 0 12px 0;padding-left:22px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+a{color:var(--accent)}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line)}
+@media (max-width:760px){h1{font-size:28px}.cards{grid-template-columns:1fr}td:first-child{width:auto}main{padding:24px 16px}}
+@media print{body{background:#fff}.bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}h2{break-after:avoid}table,.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<main>
+<p class="kicker">Copilot Cowork · Learning and Development</p>
+<h1>From brief to live learning: how Capita L&amp;D can create content with Copilot Cowork</h1>
+<p class="lead">Your team designs; Cowork builds. A content designer skill turns a brief and its sources into a finished lesson: an animated explainer, a software walkthrough, a scored knowledge check, conversation practice or a whole module. Each lesson is one web page of HTML and SVG that plays in any browser and reports to your LMS. Designers and subject experts stay in charge of what is taught and what is approved.</p>
+<p class="byline">Prepared for Capita Learning and Development by Scott Adams, Microsoft · December 2026 · Version 1.1</p>
+
+<h2><span class="n">1</span>What it makes</h2>
+<p class="sub">Choose the format by what people need to do, not by the tool you happen to own.</p>
+<table>
+<tr><th>Format</th><th>Use it when</th><th>What the learner gets</th><th>In the samples</th></tr>
+<tr><td>Explainer film</td><td>People need to understand a rule, a concept or why something matters</td><td>60 to 120 seconds of animated, on-brand scenes with captions, a transcript and optional narration, plus m4a audio and VTT and SRT subtitles for other players</td><td><a href="../examples/vulnerable-customers/explainer-film.html">Spotting vulnerability, 1 minute 39</a></td></tr>
+<tr><td>Software walkthrough</td><td>People need to do a task in a system</td><td><strong>Watch it</strong> (narrated, with cursor, typing and zoom), <strong>Try it</strong> (each step, with hints) and <strong>Test yourself</strong> (no hints, scored), all from one description of the screens</td><td><a href="../examples/vulnerable-customers/walkthrough.html">Record a support need, 6 steps</a></td></tr>
+<tr><td>Knowledge check</td><td>You need evidence that people know it</td><td>Questions drawn from a bank, feedback on every answer, a pass mark, a score for each topic, a button to review weak topics, fresh questions on each retry, then a certificate</td><td><a href="../examples/vulnerable-customers/module.html#part=check">6 questions from a bank of 14, pass mark 80%, 3 attempts</a></td></tr>
+<tr><td>Conversation practice</td><td>The skill is judgement in a conversation</td><td>A branching call with scored choices, feedback on each one and a way back from every wrong turn</td><td><a href="../examples/vulnerable-customers/module.html#part=practise">A call with Mr Hughes</a></td></tr>
+<tr><td>Module</td><td>A whole topic, tracked</td><td>Any mix of the above in one page, packaged for the LMS (SCORM 1.2 or 2004): completion, score, pass or fail and every answer</td><td><a href="../examples/vulnerable-customers/module.html">Supporting customers in vulnerable circumstances</a></td></tr>
+<tr><td>Storyboard</td><td>Sign-off before anything is built</td><td>Script, on-screen text, questions with answers and feedback, the scenario tree and the sources, in one document</td><td><a href="https://github.com/scadam/cowork-content-designer/blob/main/examples/vulnerable-customers/module-storyboard.md">Storyboard v1</a></td></tr>
+</table>
+<div class="callout"><strong>Why one web page:</strong> it plays offline in any current browser, on a laptop or a phone, with no player or authoring licence. It is crisp at any screen size because it is drawn, not filmed. The editable source sits inside every page, so any lesson can be reopened and updated by Cowork later, by anyone on the team.</div>
+
+<h2><span class="n">2</span>How each L&amp;D role would use it</h2>
+<p class="sub">Each person asks in plain words, with the sources attached or named. Cowork reads them in full, including files in SharePoint and the transcript of a call with a subject expert.</p>
+<table>
+<tr><th>Role</th><th>What they ask Cowork</th><th>What comes back</th></tr>
+<tr><td>Learning consultant</td><td>"Here is the request from the Collections lead and the new policy. Who needs to do what differently, and what should we build?"</td><td>A brief: the performance goal, audience, 2 to 4 objectives, the format, the mistakes people make today, and what the subject expert must confirm</td></tr>
+<tr><td>Learning designer</td><td>"Storyboard a 15-minute module for team leaders from these sources. Sign-off first."</td><td>A storyboard with the script, scenes, a question bank with feedback and the scenario tree</td></tr>
+<tr><td>Content developer</td><td>"Build it in Capita brand, captions on, and package it for the LMS."</td><td>The lesson page, subtitles, an optional narration track, the SCORM package, and its checks: every frame, contrast, caption speed, every question answerable, a test LMS session</td></tr>
+<tr><td>Subject expert</td><td>Reviews the storyboard or the page, using <em>Copy ref</em> in the player to point at a moment: "Scene 4 at 1:12: the policy says 30 days."</td><td>Version 2 with a list of what changed</td></tr>
+<tr><td>Learning technologist</td><td>Uploads the SCORM package to the LMS; shares the results export</td><td>Completion, scores and each question's result in the LMS</td></tr>
+<tr><td>L&amp;D lead</td><td>"Here are last month's results. Which questions do people miss, and what should we change in the teaching?"</td><td>A fix list, then updated lessons as new versions</td></tr>
+<tr><td>Anyone, when a policy changes</td><td>"This policy changed today. Update every lesson built from it."</td><td>Updated lessons, each a new version with its changes listed. A simple lesson register (lesson, version, sources, owner) makes this quick</td></tr>
+</table>
+
+<h2><span class="n">3</span>One example, end to end</h2>
+<p class="sub">This is how the samples were made. The sources are public (the FCA's guidance FG21/1 and the TEXAS drill); the people and the case system are invented.</p>
+<ol class="steps">
+<li><strong>Brief.</strong> Advisers on a collections contract miss signs of vulnerability. The designer attaches the guidance and asks for a brief and a format.</li>
+<li><strong>Storyboard.</strong> Cowork proposes a 7-scene explainer, a 6-step walkthrough, a call with 3 decisions and a 14-question bank across 4 objectives, each mapped to an objective and a source.</li>
+<li><strong>Sign-off.</strong> The subject expert comments on the storyboard; Cowork makes the changes and lists them.</li>
+<li><strong>Build.</strong> Cowork builds the page in Capita colours with captions, subtitles and a synthetic narration (switched on to show the option), checks every frame, answers every question in a self-test and runs a simulated LMS session.</li>
+<li><strong>Live.</strong> The learning technologist uploads the SCORM package to the LMS.</li>
+<li><strong>Improve.</strong> The results show which questions people miss. Cowork proposes changes to the teaching, and version 2 goes live.</li>
+</ol>
+
+<h2><span class="n">4</span>Where the money is, and how to prove it</h2>
+<p class="sub">The saving is cash only where Capita's external spend falls. Time your designers save is not a cash saving; measure it as speed and quality instead.</p>
+<div class="cards">
+<div class="card"><h3>Agency commissions</h3><p>A UK planning band for custom 2D animation is about £2,500 to £8,000 or more per finished minute (Media Village, December 2025). Changes cost extra too: one 2026 price list shows re-edits at £100 per video minute, captions at £100 per minute and a second-language version from £350 per minute plus translation (Doodle Video, before VAT).</p></div>
+<div class="card"><h3>Authoring-tool seats</h3><p>Articulate 360 AI is US$1,749 per seat a year on the Teams plan and US$1,449 on the Personal plan; translation and avatar video are bought separately in credits (articulate.com, as read on 1 December 2026).</p></div>
+<div class="card"><h3>The Cowork route</h3><p>Cowork needs a Microsoft 365 Copilot licence, and its use is billed in Copilot Credits on top: US$0.01 a credit at the pay-as-you-go list price (as at November 2026). The credits for a lesson depend on the model, the sources and the rounds of changes, so measure them in the pilot with <em>/cost</em> rather than estimate them.</p></div>
+</div>
+<p class="small">Prices are list prices published by the named sources on the dates shown, before VAT where stated. Agreements, discounts, region and currency change what Capita pays.</p>
+<h3>How to calculate it</h3>
+<p class="formula">Cash saving a year = (agency minutes no longer commissioned × price per minute) + (authoring seats not renewed × price per seat) + (voice-over sessions not booked, if Brand allows synthetic voice) − (Copilot Credits used for that work × price per credit) − (any Microsoft 365 Copilot licences bought only for this work)</p>
+<h3>Measures L&amp;D controls</h3>
+<ul>
+<li>Days from a policy change to updated, live learning</li>
+<li>Lessons kept current, and lessons with captions and a transcript (all of them, by design)</li>
+<li>First-time pass rate, the questions people miss most, and learner rating</li>
+</ul>
+<h3>A fair pilot</h3>
+<ul>
+<li>Pick three pieces you would otherwise commission or build in an authoring tool. Give both routes the same brief and the same acceptance tests: subject expert sign-off, a brand check and an accessibility check.</li>
+<li>Record for each: external spend, Copilot Credits used, review rounds, and days from brief to live. After launch: completion, first-time pass rate and learner rating.</li>
+<li>Then decide which commissions stop, which seats to keep at renewal, and which work stays with specialists.</li>
+</ul>
+
+<h2><span class="n">5</span>What stays with specialists</h2>
+<p class="sub">Being clear about this is what makes the saving credible.</p>
+<ul>
+<li><strong>Filmed people and places</strong>: actors, real colleagues, locations, and campaign brand films.</li>
+<li><strong>High-end animation</strong>: character animation, 3D and photoreal video.</li>
+<li><strong>Professional voice-over</strong> where Capita Brand requires it. The 2022 brand guidelines say voice-overs come from agency artists, so agree whether synthetic narration can be used for internal learning; until then, the Capita profile builds with captions only.</li>
+<li><strong>Screen recordings</strong>: walkthroughs are redrawn from screenshots, which keeps them sharp and easy to update but not pixel-identical to the live system.</li>
+<li><strong>Bespoke simulations</strong> beyond the walkthrough and conversation patterns, and many language versions at once (test language versions in the pilot).</li>
+<li><strong>The LMS itself</strong>: the content designer makes content; the LMS still enrols, assigns and reports.</li>
+</ul>
+
+<h2><span class="n">6</span>Guardrails</h2>
+<table>
+<tr><th>Area</th><th>How it works</th></tr>
+<tr><td>People in charge</td><td>Cowork drafts and builds; designers and subject experts approve. The skill never sends, publishes or uploads anything.</td></tr>
+<tr><td>Accuracy</td><td>Built only from the sources you give it. Anything inferred is listed for the subject expert. Sources appear in the storyboard and in the lesson's transcript.</td></tr>
+<tr><td>Brand</td><td>The Capita profile follows the public Capita Brand Guidelines (version 3, March 2022): navy, cyan and white, Helvetica or Arial, the calibration bar, and captions on every video. It never draws the Capita logo: add the approved file from the DAM. Capita Brand should confirm the profile before wider use.</td></tr>
+<tr><td>Accessibility</td><td>Designed to meet WCAG 2.2 AA: captions on by default, a transcript, keyboard use throughout, visible focus, reduced motion, no drag-and-drop, and contrast and caption-speed checks on every build. Include it in your usual accessibility review before wide release.</td></tr>
+<tr><td>Privacy</td><td>Invented people and records only. No customer data in scenarios, screens or questions.</td></tr>
+<tr><td>AI disclosure</td><td>Synthetic narration is disclosed in each lesson's footer.</td></tr>
+<tr><td>Versions</td><td>Every change is a new version; the editable source is inside every page.</td></tr>
+<tr><td>Hosting</td><td>SharePoint and OneDrive download HTML files rather than play them, so publish through the LMS (SCORM) or an approved web host.</td></tr>
+</table>
+
+<h2><span class="n">7</span>Getting started in four weeks</h2>
+<ol class="steps">
+<li><strong>Week 1.</strong> Add the content designer skill for three to five designers. Capita Brand confirms the profile and supplies the logo file, and decides on synthetic voice. Choose three real briefs, with their sources and subject experts.</li>
+<li><strong>Weeks 2 and 3.</strong> Build the three pieces with Cowork, alongside the usual route where one is already planned. Subject experts review; upload to an LMS test area.</li>
+<li><strong>Week 4.</strong> Compare on the measures above, agree what moves to Cowork, and choose the next skills.</li>
+</ol>
+<h3>Skills that could join it in a Capita L&amp;D plugin</h3>
+<ul>
+<li><strong>Learning needs analysis</strong> from requests, quality checks and complaint themes</li>
+<li><strong>Facilitator kits</strong>: session plans, guides and slides, for example for community sessions and forums</li>
+<li><strong>Results review</strong>: from an LMS export to a fix list</li>
+<li><strong>Policy watch</strong>: a weekly scheduled check of the policy library that drafts updates for the lessons affected</li>
+</ul>
+<div class="callout"><strong>To add the skill:</strong> download <a href="../download/content-designer-1.0.0.zip"><em>content-designer-1.0.0.zip</em></a>, then in Cowork select <em>Plugins</em>, <em>Add › Upload</em> and choose the zip (or attach it to a conversation and ask Cowork to add it as a personal skill). Then ask, for example: "Make a 90-second explainer on our clear desk standard for new starters, Capita brand, captions on." The live samples are at <a href="../">scadam.github.io/cowork-content-designer</a>.</div>
+
+<footer>
+<p class="small">The samples are illustrative and are not approved Capita training. They are built from public FCA guidance (FG21/1, Guidance for firms on the fair treatment of vulnerable customers) and the TEXAS drill (Money Advice Trust and the Royal College of Psychiatrists); Mr Hughes and the CaseView system are invented. Price sources: Media Village, Animation cost per minute (UK pricing guide), December 2025; Doodle Video, Explainer video pricing UK 2026; Articulate, Pricing for Articulate 360, read 1 December 2026; Microsoft Learn, usage-based billing for Copilot Credits. Capita Brand Guidelines, version 3, March 2022, published on capita.com.</p>
+</footer>
+</main>
+</body>
+</html>

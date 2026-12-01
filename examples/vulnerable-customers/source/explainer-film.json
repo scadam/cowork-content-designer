@@ -1,0 +1,295 @@
+{
+ "id": "spotting-vulnerability-film",
+ "version": "1",
+ "title": "Spotting vulnerability: the four drivers",
+ "kicker": "Customer care essentials · explainer film",
+ "brand": "capita",
+ "lang": "en-GB",
+ "audience": "Customer service colleagues on regulated client contracts (contact centre, collections, customer care)",
+ "objectives": [
+  {
+   "id": "o1",
+   "text": "What vulnerability means"
+  },
+  {
+   "id": "o2",
+   "text": "The four drivers"
+  },
+  {
+   "id": "o3",
+   "text": "Responding with TEXAS"
+  }
+ ],
+ "sources": [
+  {
+   "title": "FCA FG21/1, Guidance for firms on the fair treatment of vulnerable customers",
+   "date": "February 2021, page updated July 2026",
+   "url": "https://www.fca.org.uk/publications/finalised-guidance/guidance-firms-fair-treatment-vulnerable-customers"
+  },
+  {
+   "title": "The TEXAS drill (Money Advice Trust and Royal College of Psychiatrists), as described by Zurich Intermediary",
+   "date": "July 2019",
+   "url": "https://www.zurichintermediary.co.uk/advice-matters/how-to-identify-and-help-vulnerable-clients"
+  }
+ ],
+ "credits": "Illustrative sample made with Copilot Cowork for Capita Learning and Development. Based on public FCA guidance (FG21/1) and the TEXAS drill. Mr Hughes and the CaseView system are invented. Not approved Capita training.",
+ "certNote": "Illustrative sample. Not approved Capita training.",
+ "settings": {
+  "captions": true,
+  "music": false,
+  "navigation": "free",
+  "review": true
+ },
+ "pronounce": {
+  "FCA": "F C A",
+  "TEXAS": "Texas",
+  "CaseView": "Case View",
+  "eXplicit": "explicit"
+ },
+ "narration": {
+  "voice": "en-GB-AdaMultilingualNeural",
+  "synthetic": true,
+  "tempo": 0.94
+ },
+ "parts": [
+  {
+   "id": "learn",
+   "kind": "film",
+   "title": "Explainer",
+   "scenes": [
+    {
+     "id": "intro",
+     "kind": "title",
+     "kicker": "Customer care essentials",
+     "heading": "Spotting vulnerability: the four drivers",
+     "sub": "What to listen for, and what to do next.",
+     "headAt": 0.4,
+     "subAt": "s1+1.2",
+     "say": "Every day, some of the people we speak to are going through something that makes life harder. In the next two minutes, you'll learn what to listen for, and what to do next."
+    },
+    {
+     "id": "spectrum",
+     "kind": "statement",
+     "kicker": "What it means",
+     "transition": "calibration",
+     "text": "Vulnerability is about ==circumstances==, not labels. ==Anyone== can be affected, and it can change.",
+     "textAt": 0.5,
+     "focusAt": [
+      "s1+1.0",
+      "s2+0.4"
+     ],
+     "note": "The aim: customers in vulnerable circumstances get outcomes as good as everyone else's.",
+     "noteAt": "s4",
+     "say": "Vulnerability isn't a type of person. It's about circumstances, and anyone can find themselves in a vulnerable situation. It can come and go over time. The aim is simple: these customers should get outcomes as good as everyone else's."
+    },
+    {
+     "id": "drivers",
+     "kind": "cards",
+     "kicker": "FCA guidance FG21/1",
+     "heading": "Four drivers to listen for",
+     "transition": "wipe",
+     "cols": 4,
+     "cards": [
+      {
+       "icon": "health",
+       "title": "Health",
+       "text": "A condition or illness that makes day-to-day tasks harder: hearing or sight loss, mental health, long-term illness.",
+       "at": "s2"
+      },
+      {
+       "icon": "life",
+       "title": "Life events",
+       "text": "Bereavement, losing a job, a relationship ending, new caring responsibilities.",
+       "at": "s3"
+      },
+      {
+       "icon": "resilience",
+       "title": "Resilience",
+       "text": "Little room to absorb a shock: irregular income, heavy debt, no savings.",
+       "at": "s4"
+      },
+      {
+       "icon": "capability",
+       "title": "Capability",
+       "text": "Low confidence or skill with money, reading, numbers, English or digital services.",
+       "at": "s5"
+      }
+     ],
+     "focus": [
+      {
+       "at": "s2",
+       "i": 0
+      },
+      {
+       "at": "s3",
+       "i": 1
+      },
+      {
+       "at": "s4",
+       "i": 2
+      },
+      {
+       "at": "s5",
+       "i": 3
+      }
+     ],
+     "say": "The regulator's guidance groups the signs into four drivers. Health: a condition or illness that makes everyday things harder. Life events, like a bereavement, losing a job or new caring responsibilities. Resilience: little room to absorb a financial or emotional shock. And capability: confidence with money, reading, numbers, English or digital services."
+    },
+    {
+     "id": "clue",
+     "kind": "chat",
+     "kicker": "Listen for the clue",
+     "heading": "It often comes up in passing",
+     "transition": "carousel",
+     "title": "Call in progress · Collections",
+     "meta": "02:14",
+     "messages": [
+      {
+       "from": "customer",
+       "name": "Mr Hughes",
+       "text": "Sorry, I know the payment's late. My wife passed away in March and I've not been on top of the post.",
+       "at": "s1+0.2"
+      },
+      {
+       "from": "customer",
+       "name": "Mr Hughes",
+       "text": "And I'm not great on the phone. My hearing's not what it was.",
+       "at": "s2+0.8"
+      }
+     ],
+     "say": "People rarely say they're vulnerable. More often, it comes up in passing, like this. Mr Hughes has mentioned a bereavement, which is a life event, and his hearing, which is a health need. Don't rush past it."
+    },
+    {
+     "id": "texas",
+     "kind": "steps",
+     "kicker": "What to do",
+     "heading": "When someone tells you, use TEXAS",
+     "transition": "calibration",
+     "lineAt": "s1+0.4",
+     "steps": [
+      {
+       "mark": "T",
+       "title": "Thank",
+       "text": "Thank them for telling you, and acknowledge what they said.",
+       "at": "s2"
+      },
+      {
+       "mark": "E",
+       "title": "Explain",
+       "text": "Explain how you'll use the information and who will see it.",
+       "at": "s3"
+      },
+      {
+       "mark": "X",
+       "title": "eXplicit consent",
+       "text": "Get their clear agreement before you record anything.",
+       "at": "s4"
+      },
+      {
+       "mark": "A",
+       "title": "Ask",
+       "text": "Ask a few questions to understand what they need.",
+       "at": "s5"
+      },
+      {
+       "mark": "S",
+       "title": "Signpost",
+       "text": "Point them to support, inside or outside the organisation.",
+       "at": "s6"
+      }
+     ],
+     "focus": [
+      {
+       "at": "s2",
+       "i": 0
+      },
+      {
+       "at": "s3",
+       "i": 1
+      },
+      {
+       "at": "s4",
+       "i": 2
+      },
+      {
+       "at": "s5",
+       "i": 3
+      },
+      {
+       "at": "s6",
+       "i": 4
+      }
+     ],
+     "say": "When someone tells you something like this, use TEXAS. Thank them for telling you. Explain how you'll use the information, and who will see it. Get their explicit consent before you record anything. Ask a few questions to understand what they need. And signpost them to support that can help."
+    },
+    {
+     "id": "tips",
+     "kind": "compare",
+     "heading": "Small things make a big difference",
+     "transition": "wipe",
+     "left": {
+      "title": "Do",
+      "good": true,
+      "at": "s1+0.3",
+      "items": [
+       {
+        "text": "Give people time, and check they've understood",
+        "at": "s2"
+       },
+       {
+        "text": "Record the need once, so they don't have to repeat it",
+        "at": "s2+1.6"
+       },
+       {
+        "text": "Offer other ways to get in touch",
+        "at": "s2+3.0"
+       }
+      ]
+     },
+     "right": {
+      "title": "Avoid",
+      "good": false,
+      "at": "s1+0.6",
+      "items": [
+       {
+        "text": "Rushing past what they've told you",
+        "at": "s3"
+       },
+       {
+        "text": "Recording details without their consent",
+        "at": "s3+1.0"
+       },
+       {
+        "text": "Asking for payment before you understand the situation",
+        "at": "s3+2.2"
+       }
+      ]
+     },
+     "say": "Small things make a big difference. Give people time, and record their needs once, so they don't have to repeat their story. Never record details without their consent, and don't push for payment before you understand what's going on."
+    },
+    {
+     "id": "close",
+     "kind": "end",
+     "kicker": "Remember",
+     "heading": "Listen. Use TEXAS. Record it once.",
+     "transition": "zoom",
+     "items": [
+      "Anyone can be in vulnerable circumstances.",
+      "Four drivers: health, life events, resilience, capability.",
+      "Thank, Explain, eXplicit consent, Ask, Signpost."
+     ],
+     "itemAt": [
+      "s1+0.3",
+      "s1+1.4",
+      "s1+2.5"
+     ],
+     "say": "So: listen for the clues, use TEXAS, and record the need once, with consent. Next, practise recording a support need."
+    }
+   ]
+  }
+ ],
+ "checks": [
+  "The four drivers and TEXAS come from public sources (FCA FG21/1 and the TEXAS drill). Check them against the client's own vulnerability policy and recording rules.",
+  "Synthetic narration is switched on to show the option. Capita Brand to confirm whether synthetic voices may be used for internal learning."
+ ]
+}

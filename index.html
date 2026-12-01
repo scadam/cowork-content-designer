@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content designer for Copilot Cowork: live examples</title>
+<meta name="description" content="A Copilot Cowork skill that turns a policy, a procedure or an expert's notes into on-brand learning: explainer films, software walkthroughs, knowledge checks and branching scenarios, each one web page of HTML and SVG.">
+<style>
+:root{--ink:#0B1A33;--muted:#4A5570;--line:#D5DAE5;--bg:#F4F6FA;--link:#0A5F8C;--sky:#4FC3F7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:var(--link)}
+a:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:var(--ink);padding:8px 12px;z-index:9}
+.skip:focus{left:8px}
+header.hero{background:linear-gradient(135deg,#0B1A33 0%,#13284A 58%,#0E2240 100%);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center;padding-top:60px;padding-bottom:60px}
+.kicker{color:var(--sky);text-transform:uppercase;letter-spacing:.16em;font-weight:700;font-size:.85rem}
+h1{font-size:clamp(2.3rem,5vw,3.7rem);line-height:1.04;margin:.25em 0 .35em;letter-spacing:-.01em}
+.lead{font-size:1.18rem;color:#D5DCEA;margin:0;max-width:36em}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;padding:12px 18px;border-radius:8px;font-weight:600;text-decoration:none}
+.btn.primary{background:var(--sky);color:#0B1A33}
+.btn.ghost{border:1.5px solid rgba(255,255,255,.65);color:#fff}
+.btn:hover{filter:brightness(1.08)}
+.hero img{width:100%;height:auto;border-radius:10px;box-shadow:0 24px 50px rgba(0,0,0,.45)}
+section{padding:52px 0 8px}
+h2{font-size:1.85rem;margin:0 0 .3em}
+.sub{color:var(--muted);margin:0 0 26px;max-width:50em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;height:auto;display:block;border-bottom:1px solid var(--line)}
+.card .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tag{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#0A5F8C}
+.card h3{margin:0;font-size:1.25rem;line-height:1.3}
+.card p{margin:0;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:auto;padding-top:12px}
+.links a{font-weight:600}
+.links a.open{background:#0B1A33;color:#fff;padding:9px 14px;border-radius:8px;text-decoration:none}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tip{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+.tip strong{display:block;margin-bottom:4px}
+kbd{font-family:inherit;font-size:.88em;border:1px solid #AEB7C9;border-bottom-width:2px;border-radius:4px;padding:0 5px;background:#fff}
+ol.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:0}
+ol.steps li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 18px 18px 64px;position:relative}
+ol.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:16px;width:32px;height:32px;border-radius:50%;background:#0B1A33;color:#fff;display:grid;place-items:center;font-weight:700}
+.note{color:var(--muted);font-size:.95rem;margin-top:18px}
+.formats{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.formats th,.formats td{text-align:left;padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+.formats th{background:#EEF1F6;border-top:0}
+footer{background:#0B1A33;color:#C9D1E3;font-size:.9rem;margin-top:56px;padding:30px 0}
+footer a{color:var(--sky)}
+footer p{margin:.4em 0}
+@media (max-width:880px){.hero .wrap{grid-template-columns:1fr}.grid,.tips,ol.steps{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#examples">Skip to the examples</a>
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="kicker">Copilot Cowork skill</div>
+    <h1>Content designer</h1>
+    <p class="lead">Ask for a lesson in plain words, attach the policy, procedure or screenshots, and get back on-brand learning: explainer films, software walkthroughs, scored knowledge checks and branching scenarios. Each one is a single web page of HTML and SVG, with a storyboard for sign-off and a SCORM package for your LMS.</p>
+    <div class="btns">
+      <a class="btn primary" href="download/content-designer-1.0.0.zip" download>Download the skill</a>
+      <a class="btn ghost" href="#get">How to install</a>
+      <a class="btn ghost" href="guide/">Guide for L&amp;D teams</a>
+      <a class="btn ghost" href="https://github.com/scadam/cowork-content-designer">Source on GitHub</a>
+    </div>
+  </div>
+  <img src="docs/images/film-cards.png" alt="An explainer scene, Four drivers to listen for, with a caption and the player controls" width="1300" height="900">
+</div></header>
+<main>
+<section id="examples"><div class="wrap">
+  <h2>Try the examples</h2>
+  <p class="sub">These are the real lessons, not recordings of them: open one and it plays in your browser. They are illustrative samples built from public sources, with invented people and systems, and are not approved training.</p>
+  <div class="grid">
+<article class="card">
+  <a href="examples/vulnerable-customers/module.html" tabindex="-1" aria-hidden="true"><img src="docs/images/results-pass.png" alt="" loading="lazy"></a>
+  <div class="body"><div class="tag">Module · narrated · SCORM 1.2</div><h3>Supporting customers in vulnerable circumstances</h3><p>Four parts in one page: an explainer on the four drivers of vulnerability (1:38), a walkthrough for recording a support need (0:50), a practice call with Mr Hughes, and a knowledge check of 6 questions drawn from 14 (pass mark 80%, three attempts).</p><div class="links"><a class="open" href="examples/vulnerable-customers/module.html">Open the module</a> <a href="examples/vulnerable-customers/module.html#part=check">Go to the knowledge check</a> <a href="examples/vulnerable-customers/module-scorm-1.2.zip" download>SCORM package</a> <a href="https://github.com/scadam/cowork-content-designer/blob/main/examples/vulnerable-customers/module-storyboard.md">Storyboard</a></div></div>
+</article>
+<article class="card">
+  <a href="examples/vulnerable-customers/explainer-film.html" tabindex="-1" aria-hidden="true"><img src="docs/images/film-cards.png" alt="" loading="lazy"></a>
+  <div class="body"><div class="tag">Explainer film · 1:39 · narrated</div><h3>Spotting vulnerability: the four drivers</h3><p>Animated SVG scenes with captions, a transcript and a synthetic narration you can switch off. The narration also comes as m4a audio with VTT and SRT subtitles, for other players.</p><div class="links"><a class="open" href="examples/vulnerable-customers/explainer-film.html">Play the film</a> <a href="examples/vulnerable-customers/explainer-film-audio-and-subtitles.zip" download>Audio and subtitles</a></div></div>
+</article>
+<article class="card">
+  <a href="examples/vulnerable-customers/walkthrough.html" tabindex="-1" aria-hidden="true"><img src="docs/images/walkthrough-watch.png" alt="" loading="lazy"></a>
+  <div class="body"><div class="tag">Software walkthrough · 6 steps · 0:50</div><h3>Record a support need</h3><p>Watch it with narration, cursor, typing and zoom; Try it step by step with hints and a Show me button; then Test yourself without hints, scored. Drawn from one description of the screens of an invented case system.</p><div class="links"><a class="open" href="examples/vulnerable-customers/walkthrough.html">Open the walkthrough</a> <a href="examples/vulnerable-customers/walkthrough-audio-and-subtitles.zip" download>Audio and subtitles</a></div></div>
+</article>
+<article class="card">
+  <a href="examples/clear-desk/module.html" tabindex="-1" aria-hidden="true"><img src="docs/images/clear-desk.png" alt="" loading="lazy"></a>
+  <div class="body"><div class="tag">Module · made in one run · captions only</div><h3>Clear desk and clear screen</h3><p>Made by a fresh Cowork session with nothing but the skill and a one-page policy (invented for the test): a 59-second film and a knowledge check of 6 questions drawn from 12, packaged for the LMS.</p><div class="links"><a class="open" href="examples/clear-desk/module.html">Open the module</a> <a href="examples/clear-desk/module-scorm-1.2.zip" download>SCORM package</a> <a href="https://github.com/scadam/cowork-content-designer/blob/main/examples/clear-desk/module-storyboard.md">Storyboard</a> <a href="https://github.com/scadam/cowork-content-designer/blob/main/examples/clear-desk/source/clear-desk-standard-illustrative.md">The policy it was given</a></div></div>
+</article>
+  </div>
+</div></section>
+<section id="try"><div class="wrap">
+  <h2>Things to try</h2>
+  <div class="tips">
+    <div class="tip"><strong>Get one wrong</strong>In a knowledge check, pick a wrong answer and you&#8217;ll see why. At the end there&#8217;s a score for each topic: Review replays the scenes for a weak topic, and Try again draws fresh questions.</div>
+    <div class="tip"><strong>Practise the call</strong>In the module&#8217;s call with Mr Hughes, every choice is scored and there&#8217;s a way back from every wrong turn.</div>
+    <div class="tip"><strong>Try, then test</strong>In the walkthrough, use Try it for hints, then Test yourself: after two misses on a step it shows you and moves on.</div>
+    <div class="tip"><strong>Use the keyboard</strong><kbd>Space</kbd> or <kbd>K</kbd> play and pause, <kbd>&larr;</kbd> <kbd>&rarr;</kbd> skip 5 seconds, <kbd>C</kbd> captions, <kbd>T</kbd> transcript, <kbd>M</kbd> voice, <kbd>F</kbd> full screen.</div>
+    <div class="tip"><strong>Less motion</strong>Switch it on in the player, or turn on reduced motion on your device, and transitions become gentle fades.</div>
+    <div class="tip"><strong>Open it on a phone</strong>Every example adapts to a phone screen, and works offline once downloaded.</div>
+  </div>
+</div></section>
+<section id="formats"><div class="wrap">
+  <h2>What it makes</h2>
+  <p class="sub">Choose the format by what people need to do. A module can mix them in one page.</p>
+  <table class="formats">
+    <thead><tr><th scope="col">Format</th><th scope="col">Use it when</th><th scope="col">What learners get</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Explainer film</strong></td><td>People need to understand a rule, a concept or why something matters</td><td>60 to 120 seconds of animated, on-brand scenes with captions, a transcript and optional narration</td></tr>
+      <tr><td><strong>Software walkthrough</strong></td><td>People need to do a task in a system</td><td>Watch it, Try it with hints, and Test yourself, scored</td></tr>
+      <tr><td><strong>Knowledge check</strong></td><td>You need evidence that people know it</td><td>Questions from a bank, feedback on every answer, a pass mark, scores by topic, review of weak topics, fresh questions on retry, a certificate</td></tr>
+      <tr><td><strong>Conversation practice</strong></td><td>The skill is judgement in a conversation</td><td>A branching conversation with scored choices and feedback</td></tr>
+      <tr><td><strong>Module</strong></td><td>A whole topic, tracked</td><td>Any mix of the above, packaged for the LMS (SCORM 1.2 or 2004)</td></tr>
+      <tr><td><strong>Storyboard</strong></td><td>Sign-off before anything is built</td><td>Script, on-screen text, questions, answers, feedback, scenario tree and sources</td></tr>
+    </tbody>
+  </table>
+</div></section>
+<section id="get"><div class="wrap">
+  <h2>Get the skill</h2>
+  <p class="sub">You need Copilot Cowork, which needs a Microsoft 365 Copilot licence; Cowork use is billed in Copilot Credits.</p>
+  <ol class="steps">
+    <li><strong>Download</strong><br><a href="download/content-designer-1.0.0.zip" download>content-designer-1.0.0.zip</a>: SKILL.md plus the player, the builder and two brand profiles, all plain text.</li>
+    <li><strong>Upload it to Cowork</strong><br>Select Plugins in the left menu, then Add &#8250; Upload, and choose the zip. Cowork saves the skill to your OneDrive.</li>
+    <li><strong>Ask for a lesson</strong><br>In a new conversation, attach your source and ask: &#8220;Make a 90-second explainer on our clear desk standard for new starters. Captions on.&#8221;</li>
+  </ol>
+  <p class="note">Full instructions, the source of every file, and how to add your own brand are on <a href="https://github.com/scadam/cowork-content-designer#install-it-in-copilot-cowork">GitHub</a>. The <a href="guide/">guide for L&amp;D teams</a> covers how each role would use it, where it can reduce spend, what stays with specialists, and a four-week pilot.</p>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <p>A personal sample by Scott Adams, Microsoft, shared to show what Copilot Cowork can do. Not a Microsoft product; no warranty or support. <a href="https://github.com/scadam/cowork-content-designer/blob/main/LICENSE">MIT licence</a>.</p>
+  <p>The samples are illustrative and not approved training. People, case systems and the clear desk standard are invented. The Capita name and brand belong to Capita plc; the Capita profile follows its public brand guidelines (version 3, March 2022). Narration in the samples is a synthetic voice, disclosed in each lesson.</p>
+</div></footer>
+</body>
+</html>
