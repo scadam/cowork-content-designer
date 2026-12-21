@@ -1,0 +1,108 @@
+{
+ "name": "Microsoft",
+ "source": "The look of Microsoft's own web pages and publications: Segoe UI with semibold headings and sentence case; Microsoft blue #0067B8 (the blue of microsoft.com buttons and links) for title, section and end scenes, buttons and focus; Fluent 2 neutrals for text, cards and lines (#242424, #616161, #F5F5F5, #D1D1D1) and a light-blue tint #EBF3FC; rounded corners and line icons with round ends. Sources: the Fluent 2 design system (fluent2.microsoft.design) and microsoft.com. The Microsoft logo is never drawn.",
+ "font": "\"Segoe UI\", \"Segoe UI Web (West European)\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", sans-serif",
+ "fontHead": "\"Segoe UI Variable Display\", \"Segoe UI\", \"Segoe UI Web (West European)\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", sans-serif",
+ "bold": 600,
+ "radius": 6,
+ "stroke": 1.75,
+ "iconStyle": "round",
+ "device": "underline",
+ "transition": "rise",
+ "backdrop": "accent",
+ "surfaces": {
+  "brand": {
+   "bg": "#0067B8",
+   "ink": "#FFFFFF",
+   "muted": "#E6F1FB",
+   "focus": "#FFFFFF",
+   "focusInk": "#0067B8",
+   "line": "#4C95D0",
+   "card": "#005A9E",
+   "cardInk": "#FFFFFF",
+   "bar": "#4C95D0",
+   "mark": "#005A9E",
+   "markInk": "#FFFFFF",
+   "rule": "#4C95D0",
+   "bubble": "#FFFFFF",
+   "bubbleInk": "#242424",
+   "bubbleName": "#0067B8"
+  },
+  "light": {
+   "bg": "#FFFFFF",
+   "ink": "#242424",
+   "muted": "#616161",
+   "focus": "#0067B8",
+   "focusInk": "#FFFFFF",
+   "line": "#D1D1D1",
+   "card": "#F5F5F5",
+   "cardInk": "#242424",
+   "bar": "#D1D1D1",
+   "mark": "#EBF3FC",
+   "markInk": "#0067B8",
+   "rule": "#B4D6FA",
+   "bubble": "#EBF3FC",
+   "bubbleInk": "#242424",
+   "bubbleName": "#0067B8"
+  },
+  "accent": {
+   "bg": "#EBF3FC",
+   "ink": "#242424",
+   "muted": "#424242",
+   "focus": "#0067B8",
+   "focusInk": "#FFFFFF",
+   "line": "#B4D6FA",
+   "card": "#FFFFFF",
+   "cardInk": "#242424",
+   "bar": "#B4D6FA",
+   "mark": "#FFFFFF",
+   "markInk": "#0067B8",
+   "rule": "#B4D6FA",
+   "bubble": "#FFFFFF",
+   "bubbleInk": "#242424",
+   "bubbleName": "#0067B8"
+  }
+ },
+ "page": "#F2F2F2",
+ "chrome": {
+  "bg": "#FFFFFF",
+  "ink": "#242424",
+  "muted": "#616161",
+  "line": "#8A8A8A",
+  "edge": "#E1DFDD",
+  "accent": "#0067B8",
+  "accentInk": "#FFFFFF",
+  "focusRing": "#0067B8",
+  "focusGlow": "#FFFFFF"
+ },
+ "panel": {
+  "ink": "#242424",
+  "muted": "#616161",
+  "line": "#8A8A8A",
+  "accent": "#0067B8",
+  "accentInk": "#FFFFFF",
+  "select": "#EBF3FC",
+  "button": "#0067B8",
+  "buttonInk": "#FFFFFF"
+ },
+ "caption": {
+  "bg": "#1F1F1F",
+  "ink": "#FFFFFF"
+ },
+ "ok": "#107C10",
+ "bad": "#C50F1F",
+ "secondary": "#8661C5",
+ "logo": null,
+ "voice": {
+  "default": "on",
+  "voice": "en-GB-AdaMultilingualNeural",
+  "rule": "Synthetic narration is disclosed in the page footer."
+ },
+ "rules": [
+  "Segoe UI throughout, semibold for headings, sentence case: the type of Microsoft's own pages.",
+  "Microsoft blue for title, section and end scenes, buttons and focus; white for teaching scenes; Fluent neutrals for text, cards and lines. One blue: no gradients and no extra accent colours.",
+  "Rounded 6 px corners, flat shapes, line icons with round ends.",
+  "Never draw the Microsoft logo or the four-colour symbol, and don't use the logo colours as decoration. Add the approved logo file only when the lesson is published as Microsoft content.",
+  "Captions on by default, with a transcript on the page; synthetic narration is disclosed in the footer."
+ ]
+}

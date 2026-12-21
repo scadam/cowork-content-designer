@@ -1,0 +1,77 @@
+{
+ "name": "Neutral",
+ "source": "Neutral look for any organisation. Replace colours, font and logo with the organisation's own brand kit.",
+ "font": "\"Segoe UI\", system-ui, -apple-system, Arial, sans-serif",
+ "radius": 8,
+ "stroke": 2,
+ "device": "underline",
+ "transition": "fade",
+ "surfaces": {
+  "brand": {
+   "bg": "#1B2A4A",
+   "ink": "#FFFFFF",
+   "muted": "#C9D1E3",
+   "focus": "#4FC3F7",
+   "focusInk": "#1B2A4A",
+   "line": "#3A4A6B",
+   "card": "#24365C",
+   "cardInk": "#FFFFFF"
+  },
+  "light": {
+   "bg": "#FFFFFF",
+   "ink": "#1B2A4A",
+   "muted": "#4A5570",
+   "focus": "#4FC3F7",
+   "focusInk": "#1B2A4A",
+   "line": "#D5DAE5",
+   "card": "#F3F5F9",
+   "cardInk": "#1B2A4A"
+  },
+  "accent": {
+   "bg": "#4FC3F7",
+   "ink": "#0B1A33",
+   "muted": "#0B1A33",
+   "focus": "#1B2A4A",
+   "focusInk": "#FFFFFF",
+   "line": "#1B2A4A",
+   "card": "#FFFFFF",
+   "cardInk": "#1B2A4A"
+  }
+ },
+ "page": "#EEF1F6",
+ "chrome": {
+  "bg": "#1B2A4A",
+  "ink": "#FFFFFF",
+  "muted": "#C9D1E3",
+  "line": "#3A4A6B",
+  "accent": "#4FC3F7",
+  "accentInk": "#0B1A33",
+  "focusRing": "#4FC3F7",
+  "focusGlow": "#1B2A4A"
+ },
+ "panel": {
+  "ink": "#1B2A4A",
+  "muted": "#4A5570",
+  "line": "#8C95AB",
+  "accent": "#4FC3F7",
+  "accentInk": "#0B1A33",
+  "select": "#EEF5FF"
+ },
+ "caption": {
+  "bg": "#0B1A33",
+  "ink": "#FFFFFF"
+ },
+ "ok": "#0E7A3A",
+ "bad": "#C62828",
+ "secondary": "#7E57C2",
+ "logo": null,
+ "voice": {
+  "default": "on",
+  "voice": "en-GB-AdaMultilingualNeural",
+  "rule": "Synthetic narration is disclosed in the page footer."
+ },
+ "rules": [
+  "Use the organisation's brand kit when there is one: colours, font and an approved logo file.",
+  "Accent colours only for focus, never as small text on white."
+ ]
+}
