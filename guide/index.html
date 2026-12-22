@@ -53,8 +53,8 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:22px 0 40px}
 <div class="bar"></div>
 <p class="kicker">Copilot Cowork · Learning and Development</p>
 <h1>From brief to live learning: creating learning content with Copilot Cowork</h1>
-<p class="lead">Your team designs; Cowork builds. The content designer skill turns a brief and its sources into a finished lesson: an animated explainer, a software walkthrough, a scored knowledge check, conversation practice or a whole module. Each lesson is one web page of HTML and SVG that plays in any browser and reports to your LMS. Designers and subject experts stay in charge of what is taught and what is approved.</p>
-<p class="byline">By Scott Adams, Microsoft · December 2026 · Version 2 · <a href="../">Live examples</a></p>
+<p class="lead">Your team designs; Cowork builds. The content designer skill turns a brief and its sources into a finished lesson: an animated explainer, a software walkthrough, a scored knowledge check, conversation practice or a whole module. Each lesson is one web page of HTML and SVG that plays in any browser, on a phone or a laptop, reports to your LMS, and can be published to SharePoint for your own app. Designers and subject experts stay in charge of what is taught and what is approved.</p>
+<p class="byline">By Scott Adams, Microsoft · December 2026 · Version 3 · <a href="../">Live examples</a></p>
 </div></header>
 <main><div class="wrap">
 
@@ -67,6 +67,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:22px 0 40px}
 <tr><td>Knowledge check</td><td>You need evidence that people know it</td><td>Questions drawn from a bank, feedback on every answer, a pass mark, a score for each topic, a button to review weak topics, fresh questions on each retry, then a certificate</td><td><a href="../examples/vulnerable-customers/module.html#part=check">6 questions from a bank of 14, pass mark 80%, 3 attempts</a></td></tr>
 <tr><td>Conversation practice</td><td>The skill is judgement in a conversation</td><td>A branching call with scored choices, feedback on each one and a way back from every wrong turn</td><td><a href="../examples/vulnerable-customers/module.html#part=practise">A call with Mr Hughes</a></td></tr>
 <tr><td>Module</td><td>A whole topic, tracked</td><td>Any mix of the above in one page, packaged for the LMS (SCORM 1.2 or 2004): completion, score, pass or fail and every answer</td><td><a href="../examples/vulnerable-customers/module.html">Supporting customers in vulnerable circumstances</a></td></tr>
+<tr><td>Phone-first lesson</td><td>First-line workers learn on a phone, on shift</td><td>A 3 to 7 minute lesson in portrait: a short film, a walkthrough of the phone app they use, and 4 or 5 questions</td><td><a href="../examples/shop-floor-spills/module.html">Spills on the shop floor</a></td></tr>
 <tr><td>Storyboard</td><td>Sign-off before anything is built</td><td>Script, on-screen text, questions with answers and feedback, the scenario tree and the sources, in one document</td><td><a href="https://github.com/scadam/cowork-content-designer/blob/main/examples/vulnerable-customers/module-storyboard.md">Storyboard</a></td></tr>
 </table>
 <div class="callout"><strong>Why one web page:</strong> it plays offline in any current browser, on a laptop or a phone, with no player or authoring licence. It is crisp at any screen size because it is drawn, not filmed. The editable source sits inside every page, so any lesson can be reopened and updated by Cowork later, by anyone on the team.</div>
@@ -132,14 +133,14 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:22px 0 40px}
 <h2><span class="n">6</span>Guardrails</h2>
 <table>
 <tr><th>Area</th><th>How it works</th></tr>
-<tr><td>People in charge</td><td>Cowork drafts and builds; designers and subject experts approve. The skill never sends, publishes or uploads anything.</td></tr>
+<tr><td>People in charge</td><td>Cowork drafts and builds; designers and subject experts approve. The skill publishes to SharePoint only when asked, marks new lessons In review until someone confirms they are approved, and never sends, shares or notifies anyone.</td></tr>
 <tr><td>Accuracy</td><td>Built only from the sources you give it. Anything inferred is listed for the subject expert. Sources appear in the storyboard and in the lesson's transcript.</td></tr>
 <tr><td>Brand</td><td>The Microsoft profile, the default, follows the look of Microsoft's own pages and publications: Segoe UI, Microsoft blue, Fluent neutrals, and captions on every video. It never draws the Microsoft logo. For your organisation's own learning, add a brand profile with your colours, type and approved logo file, and have your brand team confirm it.</td></tr>
 <tr><td>Accessibility</td><td>Designed to meet WCAG 2.2 AA: captions on by default, a transcript, keyboard use throughout, visible focus, reduced motion, no drag-and-drop, and contrast and caption-speed checks on every build. Include it in your usual accessibility review before wide release.</td></tr>
 <tr><td>Privacy</td><td>Invented people and records only. No customer data in scenarios, screens or questions.</td></tr>
 <tr><td>AI disclosure</td><td>Synthetic narration is disclosed in each lesson's footer.</td></tr>
 <tr><td>Versions</td><td>Every change is a new version; the editable source is inside every page.</td></tr>
-<tr><td>Hosting</td><td>SharePoint and OneDrive download HTML files rather than play them, so publish through the LMS (SCORM) or an approved web host.</td></tr>
+<tr><td>Hosting</td><td>SharePoint and OneDrive download HTML files rather than play them, so publish through the LMS (SCORM), an approved web host, or the SharePoint learning catalogue with an app that plays lessons (see the app kit in the repository).</td></tr>
 </table>
 
 <h2><span class="n">7</span>Getting started in four weeks</h2>
@@ -155,10 +156,10 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:22px 0 40px}
 <li><strong>Results review</strong>: from an LMS export to a fix list</li>
 <li><strong>Policy watch</strong>: a weekly scheduled check of the policy library that drafts updates for the lessons affected</li>
 </ul>
-<div class="callout"><strong>To add the skill:</strong> download <a href="../download/content-designer-2.0.0.zip"><em>content-designer-2.0.0.zip</em></a>, then in Cowork select <em>Plugins</em>, <em>Add › Upload</em> and choose the zip (or attach it to a conversation and ask Cowork to add it as a personal skill). Then ask, for example: "Make a 90-second explainer on our clear desk standard for new starters, captions on." The live samples are on the <a href="../">examples site</a>.</div>
+<div class="callout"><strong>To add the skill:</strong> download <a href="../download/content-designer-3.0.0.zip"><em>content-designer-3.0.0.zip</em></a>, then in Cowork select <em>Plugins</em>, <em>Add › Upload</em> and choose the zip (or attach it to a conversation and ask Cowork to add it as a personal skill). Then ask, for example: "Make a 90-second explainer on our clear desk standard for new starters, captions on." The live samples are on the <a href="../">examples site</a>.</div>
 
 <footer>
-<p class="small">The samples are illustrative and are not approved training. They are built from public FCA guidance (FG21/1, Guidance for firms on the fair treatment of vulnerable customers) and the TEXAS drill (Money Advice Trust and the Royal College of Psychiatrists); Mr Hughes and the CaseView system are invented. Price sources: Media Village, Animation cost per minute (UK pricing guide), December 2025; Doodle Video, Explainer video pricing UK 2026; Articulate, Pricing for Articulate 360, read 1 December 2026; Microsoft Learn, usage-based billing for Copilot Credits. The Microsoft look follows the Fluent 2 design system (fluent2.microsoft.design).</p>
+<p class="small">The samples are illustrative and are not approved training. The shop-floor lesson is built from HSE guidance on slips and trips; Sam, Store 214 and the StoreHub app are invented. They are built from public FCA guidance (FG21/1, Guidance for firms on the fair treatment of vulnerable customers) and the TEXAS drill (Money Advice Trust and the Royal College of Psychiatrists); Mr Hughes and the CaseView system are invented. Price sources: Media Village, Animation cost per minute (UK pricing guide), December 2025; Doodle Video, Explainer video pricing UK 2026; Articulate, Pricing for Articulate 360, read 1 December 2026; Microsoft Learn, usage-based billing for Copilot Credits. The Microsoft look follows the Fluent 2 design system (fluent2.microsoft.design).</p>
 <p class="small">A personal sample by Scott Adams, Microsoft; not an official Microsoft product. Microsoft, Microsoft 365 and Copilot are trademarks of the Microsoft group of companies.</p>
 </footer>
 </div></main>

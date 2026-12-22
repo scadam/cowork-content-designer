@@ -44,6 +44,15 @@ h2{font-size:1.9rem;margin:0 0 .3em}
 .card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(0,0,0,.06)}
 .card img{width:100%;height:auto;display:block;border-bottom:1px solid var(--line)}
 .card .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card.wide{grid-column:1/-1;flex-direction:row}
+.card.wide>a{flex:0 0 54%}
+.card.wide img{height:100%;object-fit:cover;border-bottom:0;border-right:1px solid var(--line)}
+.card.wide .body{justify-content:center;padding:28px 32px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.split img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block}
+ul.ticks{list-style:none;padding:0;margin:0}
+ul.ticks li{padding:6px 0 6px 30px;position:relative}
+ul.ticks li::before{content:'';position:absolute;left:4px;top:13px;width:12px;height:7px;border-left:2.5px solid var(--blue);border-bottom:2.5px solid var(--blue);transform:rotate(-45deg)}
 .tag{font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--blue);margin:0}
 .card h3{margin:0;font-size:1.3rem}
 .card p{margin:0;color:var(--muted)}
@@ -65,34 +74,38 @@ ol.steps li::before{counter-increment:s;content:counter(s);position:absolute;lef
 .note{color:var(--muted);font-size:.95rem;margin-top:18px}
 footer{background:var(--grey);color:var(--muted);font-size:.88rem;margin-top:56px;padding:28px 0;border-top:1px solid var(--line)}
 footer p{margin:.45em 0;max-width:70em}
-@media (max-width:880px){.hero .wrap{grid-template-columns:1fr}.grid,.tips,ol.steps{grid-template-columns:1fr}header.top nav{display:none}}
+@media (max-width:880px){.hero .wrap{grid-template-columns:1fr}.grid,.tips,ol.steps,.split{grid-template-columns:1fr}.card.wide{flex-direction:column}.card.wide img{border-right:0;border-bottom:1px solid var(--line)}header.top nav{display:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#examples">Skip to the examples</a>
 <header class="top"><div class="wrap">
   <a class="name" href="./">Content designer <span>· a Copilot Cowork skill</span></a>
-  <nav aria-label="Page sections"><a href="#examples">Examples</a><a href="#formats">What it makes</a><a href="#get">Get the skill</a><a href="guide/">Guide</a><a href="https://github.com/scadam/cowork-content-designer">GitHub</a></nav>
+  <nav aria-label="Page sections"><a href="#examples">Examples</a><a href="#phone">Phones</a><a href="#apps">SharePoint and apps</a><a href="#formats">What it makes</a><a href="#get">Get the skill</a><a href="guide/">Guide</a><a href="https://github.com/scadam/cowork-content-designer">GitHub</a></nav>
 </div></header>
 <div class="hero"><div class="wrap">
   <div>
     <div class="bar"></div>
     <p class="kicker">Copilot Cowork skill</p>
     <h1>Content designer</h1>
-    <p class="lead">Ask for a lesson in plain words, attach the policy, procedure or screenshots, and get back on-brand learning: explainer films, software walkthroughs, scored knowledge checks and branching scenarios. Each one is a single web page of HTML and SVG, with a storyboard for sign-off and a SCORM package for your LMS.</p>
+    <p class="lead">Ask for a lesson in plain words, attach the policy, procedure or screenshots, and get back on-brand learning that plays on any screen: explainer films, software and phone-app walkthroughs, scored knowledge checks and branching scenarios. Each one is a single web page of HTML and SVG, phone-first when your people work on their feet, with a storyboard for sign-off, a SCORM package for your LMS, and a SharePoint catalogue your own app can play from.</p>
     <div class="btns">
-      <a class="b1" href="download/content-designer-2.0.0.zip" download>Download the skill</a>
+      <a class="b1" href="download/content-designer-3.0.0.zip" download>Download the skill</a>
       <a class="b2" href="#get">How to install</a>
       <a class="b2" href="guide/">Guide for L&amp;D teams</a>
     </div>
   </div>
-  <img src="docs/images/film-cards.png" alt="An explainer scene, Four drivers to listen for, with a caption and the player controls" width="1300" height="900">
+  <img src="docs/images/hero-devices.png" alt="A lesson on a laptop and the shop-floor lesson on a phone, showing a store app walkthrough" width="1300" height="900">
 </div></div>
 <main>
 <section id="examples"><div class="wrap">
   <h2>Try the examples</h2>
   <p class="sub">These are the real lessons, not recordings of them: open one and it plays in your browser. They are illustrative samples built from public sources, with invented people and systems, and are not approved training.</p>
   <div class="grid">
+    <article class="card wide">
+      <a href="examples/shop-floor-spills/module.html" tabindex="-1" aria-hidden="true"><img src="docs/images/phone-trio.png" alt="" loading="lazy" width="1300" height="900"></a>
+      <div class="body"><p class="tag">New · phone-first module · narrated · SCORM 1.2</p><h3>Spills on the shop floor</h3><p>Made for store colleagues to do on their phones in about six minutes: a one-minute film (see it, secure it, sort it, report it), a walkthrough of reporting a spill in StoreHub, an invented store app (Watch, Try, Test), and 5 questions drawn from a bank of 12 (pass mark 80%). Built from HSE guidance, and published to a test SharePoint learning catalogue for a code app to play.</p><div class="links"><a class="btn" href="examples/shop-floor-spills/module.html">Open it on your phone</a> <a href="examples/shop-floor-spills/module.html#part=show">Go to the store app walkthrough</a> <a href="examples/shop-floor-spills/module-scorm-1.2.zip" download>SCORM package</a> <a href="https://github.com/scadam/cowork-content-designer/blob/main/examples/shop-floor-spills/module-storyboard.md">Storyboard</a> <a href="https://github.com/scadam/cowork-content-designer/blob/main/examples/shop-floor-spills/publishing-package/catalogue-row.json">Catalogue row</a></div></div>
+    </article>
     <article class="card">
       <a href="examples/vulnerable-customers/module.html" tabindex="-1" aria-hidden="true"><img src="docs/images/results-pass.png" alt="" loading="lazy" width="1300" height="900"></a>
       <div class="body"><p class="tag">Module · narrated · SCORM 1.2</p><h3>Supporting customers in vulnerable circumstances</h3><p>Four parts in one page: an explainer on the four drivers of vulnerability (1:38), a walkthrough for recording a support need (0:50), a practice call with Mr Hughes, and a knowledge check of 6 questions drawn from 14 (pass mark 80%, three attempts).</p><div class="links"><a class="btn" href="examples/vulnerable-customers/module.html">Open the module</a> <a href="examples/vulnerable-customers/module.html#part=check">Go to the knowledge check</a> <a href="examples/vulnerable-customers/module-scorm-1.2.zip" download>SCORM package</a> <a href="https://github.com/scadam/cowork-content-designer/blob/main/examples/vulnerable-customers/module-storyboard.md">Storyboard</a></div></div>
@@ -115,14 +128,45 @@ footer p{margin:.45em 0;max-width:70em}
   <h2>Things to try</h2>
   <p class="sub">Every lesson is interactive. Here is how to see what it does.</p>
   <div class="tips">
+    <div class="tip"><strong>Try the store app</strong>In the shop-floor lesson choose Show me, then Try it, and tap your way through reporting a spill, with hints. Test yourself scores you.</div>
     <div class="tip"><strong>Get one wrong</strong>In a knowledge check, pick a wrong answer and you&#8217;ll see why. At the end there&#8217;s a score for each topic: Review replays the scenes for a weak topic, and Try again draws fresh questions.</div>
     <div class="tip"><strong>Practise the call</strong>In the module&#8217;s call with Mr Hughes, every choice is scored and there&#8217;s a way back from every wrong turn.</div>
     <div class="tip"><strong>Try, then test</strong>In the walkthrough, use Try it for hints, then Test yourself: after two misses on a step it shows you and moves on.</div>
     <div class="tip"><strong>Use the keyboard</strong><kbd>Space</kbd> or <kbd>K</kbd> play and pause, <kbd>&larr;</kbd> <kbd>&rarr;</kbd> skip 5 seconds, <kbd>C</kbd> captions, <kbd>T</kbd> transcript, <kbd>M</kbd> voice, <kbd>F</kbd> full screen.</div>
-    <div class="tip"><strong>Less motion</strong>Switch it on in the player, or turn on reduced motion on your device, and transitions become gentle fades.</div>
-    <div class="tip"><strong>Open it on a phone</strong>Every example adapts to a phone screen, and works offline once downloaded.</div>
+        <div class="tip"><strong>Open it on a phone</strong>Every example turns portrait on a phone, with full-screen question sheets. Turn the phone and it switches to landscape.</div>
   </div>
 </div></section></div>
+<section id="phone"><div class="wrap">
+  <h2>Phone-first, for first-line workers</h2>
+  <p class="sub">Store, warehouse, field, care and contact-centre colleagues learn in short gaps on shift, often on a phone and often without sound.</p>
+  <div class="split">
+    <ul class="ticks">
+      <li><strong>Short and focused:</strong> 3 to 7 minutes and one task or rule, with a short film, a walkthrough of at most 6 taps and 4 or 5 questions.</li>
+      <li><strong>In the app they use on shift:</strong> a phone-app walkthrough drawn from your screenshots, with Watch, Try and Test.</li>
+      <li><strong>Captions on, sound optional:</strong> written for a 6-inch screen, with narration when you want it.</li>
+      <li><strong>Checked on a phone:</strong> every scene is checked in portrait and landscape; text that runs off the screen, overlaps or is too small fails the build.</li>
+    </ul>
+    <img src="docs/images/phone-trio.png" alt="Three phones showing a statistic scene, the store app walkthrough and a result screen" width="1300" height="900" loading="lazy">
+  </div>
+</div></section>
+<section id="apps"><div class="wrap">
+  <h2>Publish to SharePoint, play in your own app</h2>
+  <p class="sub">When you ask, the skill publishes a lesson to your learning site. A Copilot Code app on Copilot Managed Runtime, or a Power Apps code app, can then list it, play it and record results.</p>
+  <ol class="steps">
+    <li><strong>Publish</strong><br>The files go in <code>Learning content/&lt;lesson&gt;/v1/</code> and a row in the Learning catalogue list, marked In review until you say it is approved.</li>
+    <li><strong>Connect your app</strong><br>Give Copilot Code the <a href="https://github.com/scadam/cowork-content-designer/tree/main/app-kit">app kit</a> and its <a href="https://github.com/scadam/cowork-content-designer/blob/main/app-kit/copilot-code-prompt.md">prompt</a>. The player is bundled with the app, so it runs under the app&#8217;s security policy.</li>
+    <li><strong>Learn and record</strong><br>Learners play lessons in the app on their phone; results and resume points go to the Learning records list.</li>
+  </ol>
+  <div class="split" style="margin-top:28px">
+    <img src="docs/images/app-in-host.png" alt="The shop-floor lesson playing inside a host app on a phone" width="1300" height="900" loading="lazy">
+    <ul class="ticks">
+      <li>Tested on a page with a code-app style security policy: the full self-test passes on a phone and a laptop, with no policy violations.</li>
+      <li>The shop-floor lesson was published to a SharePoint test site and read back byte for byte, and the file read back plays.</li>
+      <li>The kit&#8217;s data layer lists only Published lessons and reads files through the SharePoint connector.</li>
+      <li>Not yet tested: a real Copilot Code app on a live site, and iOS Safari in the Power Apps mobile app.</li>
+    </ul>
+  </div>
+</div></section>
 <section id="formats"><div class="wrap">
   <h2>What it makes</h2>
   <p class="sub">Choose the format by what people need to do. A module can mix them in one page.</p>
@@ -130,11 +174,13 @@ footer p{margin:.45em 0;max-width:70em}
     <thead><tr><th scope="col">Format</th><th scope="col">Use it when</th><th scope="col">What learners get</th></tr></thead>
     <tbody>
       <tr><td><strong>Explainer film</strong></td><td>People need to understand a rule, a concept or why something matters</td><td>60 to 120 seconds of animated, on-brand scenes with captions, a transcript and optional narration</td></tr>
-      <tr><td><strong>Software walkthrough</strong></td><td>People need to do a task in a system</td><td>Watch it, Try it with hints, and Test yourself, scored</td></tr>
+      <tr><td><strong>Software walkthrough</strong></td><td>People need to do a task in a desktop system</td><td>Watch it, Try it with hints, and Test yourself, scored</td></tr>
+      <tr><td><strong>Phone-app walkthrough</strong></td><td>The task is done in a phone app</td><td>The same Watch, Try and Test on a drawn phone, with forms, lists, chips and bottom sheets</td></tr>
       <tr><td><strong>Knowledge check</strong></td><td>You need evidence that people know it</td><td>Questions from a bank, feedback on every answer, a pass mark, scores by topic, review of weak topics, fresh questions on retry, a certificate</td></tr>
       <tr><td><strong>Conversation practice</strong></td><td>The skill is judgement in a conversation</td><td>A branching conversation with scored choices and feedback</td></tr>
       <tr><td><strong>Module</strong></td><td>A whole topic, tracked</td><td>Any mix of the above, packaged for the LMS (SCORM 1.2 or 2004)</td></tr>
       <tr><td><strong>Storyboard</strong></td><td>Sign-off before anything is built</td><td>Script, on-screen text, questions, answers, feedback, scenario tree and sources</td></tr>
+      <tr><td><strong>Publishing package</strong></td><td>Lessons should appear in an app</td><td>Files and a catalogue row for SharePoint, with phone and laptop posters, captions, a transcript and a manifest</td></tr>
     </tbody>
   </table>
 </div></section>
@@ -142,7 +188,7 @@ footer p{margin:.45em 0;max-width:70em}
   <h2>Get the skill</h2>
   <p class="sub">You need Copilot Cowork, which needs a Microsoft 365 Copilot licence; Cowork use is billed in Copilot Credits. Cowork is off by default: your Microsoft 365 admin turns it on for people through a spending policy.</p>
   <ol class="steps">
-    <li><strong>Download</strong><br><a href="download/content-designer-2.0.0.zip" download>content-designer-2.0.0.zip</a>: SKILL.md plus the player, the builder and two brand profiles, all plain text.</li>
+    <li><strong>Download</strong><br><a href="download/content-designer-3.0.0.zip" download>content-designer-3.0.0.zip</a>: SKILL.md plus the player, the builder, two brand profiles, the publishing guide and the app kit, all plain text.</li>
     <li><strong>Upload it to Cowork</strong><br>Select Plugins in the left menu, then Add &#8250; Upload, and choose the zip. Cowork saves the skill to your OneDrive.</li>
     <li><strong>Ask for a lesson</strong><br>In a new conversation, attach your source and ask: &#8220;Make a 90-second explainer on our clear desk standard for new starters. Captions on.&#8221;</li>
   </ol>
@@ -151,7 +197,7 @@ footer p{margin:.45em 0;max-width:70em}
 </main>
 <footer><div class="wrap">
   <p>A personal sample by Scott Adams, Microsoft, shared to show what Copilot Cowork can do. It is not an official Microsoft product and comes with no warranty or support. <a href="https://github.com/scadam/cowork-content-designer/blob/main/LICENSE">MIT licence</a>.</p>
-  <p>The samples are illustrative and are not approved training. People, the case system and the clear desk standard are invented. Narration in the samples is a synthetic voice, disclosed in each lesson.</p>
+  <p>The samples are illustrative and are not approved training. People, the StoreHub app, the case system and the clear desk standard are invented. Narration in the samples is a synthetic voice, disclosed in each lesson.</p>
   <p>Microsoft, Microsoft 365 and Copilot are trademarks of the Microsoft group of companies. Use of Microsoft trademarks or logos must follow <a href="https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks/usage/general">Microsoft&#8217;s Trademark &amp; Brand Guidelines</a> and must not cause confusion or imply Microsoft sponsorship.</p>
 </div></footer>
 </body>
