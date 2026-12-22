@@ -1,10 +1,17 @@
 {
  "id": "spotting-vulnerability-film",
- "version": "2",
+ "version": "3",
  "title": "Spotting vulnerability: the four drivers",
  "kicker": "Customer care essentials · explainer film",
  "brand": "microsoft",
  "lang": "en-GB",
+ "summary": "A short explainer film on the four drivers of vulnerability and how to respond, with narration and captions.",
+ "topics": [
+  "customer care",
+  "vulnerability"
+ ],
+ "owner": "Customer care learning lead (illustrative)",
+ "reviewDue": "2027-06-30",
  "audience": "Customer service colleagues on regulated client contracts (contact centre, collections, customer care)",
  "objectives": [
   {

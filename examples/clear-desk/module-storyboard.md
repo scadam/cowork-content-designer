@@ -1,6 +1,6 @@
 # Clear desk and clear screen — storyboard and script
 
-Version 2 · 2026-12-21
+Version 3 · 2026-12-22
 
 **Audience:** New starters: colleagues, contractors and agency staff
 

@@ -1,10 +1,17 @@
 {
  "id": "clear-desk-clear-screen",
- "version": "2",
+ "version": "3",
  "title": "Clear desk and clear screen",
  "kicker": "New starter essentials",
  "brand": "microsoft",
  "lang": "en-GB",
+ "summary": "Why a clear desk and a clear screen matter, what to do before you step away, and a scored check. Made in one run from a one-page standard.",
+ "topics": [
+  "information security",
+  "new starters"
+ ],
+ "owner": "Information security lead (illustrative)",
+ "reviewDue": "2027-06-30",
  "audience": "New starters: colleagues, contractors and agency staff",
  "objectives": [
   {

@@ -1,6 +1,6 @@
 # Supporting customers in vulnerable circumstances — storyboard and script
 
-Version 2 · 2026-12-21
+Version 3 · 2026-12-22
 
 **Audience:** Customer service colleagues on regulated client contracts (contact centre, collections, customer care)
 
@@ -36,12 +36,12 @@ Version 2 · 2026-12-21
 | # | Time | Scene | On screen | Narration and captions |
 |---|---|---|---|---|
 | 1 | 0:00 | title | Show me · CaseView (illustrative system) · Record a support need · Six steps, once the customer has agreed. | Here's how to record a support need in CaseView. It takes six steps, once the customer has agreed. |
-| 2 | 0:06 | open | Step 1 of 6 | Mr Hughes has agreed that you can record his situation. Open the Support needs tab. |
-| 3 | 0:13 | driver | Step 2 of 6 | Choose the driver. A bereavement is a life event. |
-| 4 | 0:19 | detail | Step 3 of 6 | Describe what he told you, briefly and factually. |
-| 5 | 0:26 | consent | Step 4 of 6 · Callout: Explain how it will be used, then ask. | Tick to confirm he gave explicit consent. Never save before he has. |
-| 6 | 0:32 | support | Step 5 of 6 | Select the support you agreed: a thirty-day pause on collection activity. |
-| 7 | 0:38 | save | Step 6 of 6 | Save the support need, so nobody has to ask him again. |
+| 2 | 0:06 | open | Step 1 of 6 · Open the Support needs tab. | Mr Hughes has agreed that you can record his situation. Open the Support needs tab. |
+| 3 | 0:13 | driver | Step 2 of 6 · Choose the driver for a bereavement. | Choose the driver. A bereavement is a life event. |
+| 4 | 0:19 | detail | Step 3 of 6 · Describe what he told you, briefly and factually. | Describe what he told you, briefly and factually. |
+| 5 | 0:26 | consent | Step 4 of 6 · Confirm that he gave explicit consent. · Callout: Explain how it will be used, then ask. | Tick to confirm he gave explicit consent. Never save before he has. |
+| 6 | 0:32 | support | Step 5 of 6 · Select the support you agreed: a 30-day pause. | Select the support you agreed: a thirty-day pause on collection activity. |
+| 7 | 0:38 | save | Step 6 of 6 · Save the support need. | Save the support need, so nobody has to ask him again. |
 | 8 | 0:42 | end | Done · Recorded once, with consent · Driver: life event · Consent confirmed before saving · Support agreed, and visible to the whole team | That's it. The need is recorded once, with his consent, and the support is visible to anyone who picks up his case. |
 
 **Steps (Try it and Test yourself)**

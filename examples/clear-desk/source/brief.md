@@ -1,6 +1,6 @@
-# Brief: Clear desk and clear screen (new starter module), v2
+# Brief: Clear desk and clear screen (new starter module), v3
 
-Version 2 rebuilds version 1 in the Microsoft look. The content is unchanged.
+Version 3 rebuilds version 2 on the phone-ready player. The content is unchanged.
 
 ## Performance goal
 New starters lock and position their screens, keep paper, printing and passwords out of reach, and report a suspected data incident to the Service Desk within 1 hour, so customer and colleague information is not exposed.

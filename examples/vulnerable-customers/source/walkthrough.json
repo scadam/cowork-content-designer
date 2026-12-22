@@ -1,10 +1,17 @@
 {
  "id": "record-support-need-walkthrough",
- "version": "2",
+ "version": "3",
  "title": "Record a support need in CaseView",
  "kicker": "Software walkthrough · illustrative system",
  "brand": "microsoft",
  "lang": "en-GB",
+ "summary": "Watch, try and test: record a customer support need in a case system, step by step.",
+ "topics": [
+  "customer care",
+  "systems training"
+ ],
+ "owner": "Customer care learning lead (illustrative)",
+ "reviewDue": "2027-06-30",
  "audience": "Customer service colleagues on regulated client contracts (contact centre, collections, customer care)",
  "objectives": [
   {
