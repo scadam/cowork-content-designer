@@ -71,7 +71,7 @@ These rules turn a request into learning that changes what people do. They apply
 ## 9. Review, versions and sign-off
 
 - The storyboard (script, on-screen text, questions with answers and feedback, scenario tree, sources) is the review document.
-- Reviewers use "Copy ref" in the player to point at a scene and time.
+- Reviewers use "Copy a review reference" in the player's settings menu to point at a scene and time.
 - Every change is a new version: `v2`, `v3`. Never overwrite a published version.
 - Write "Approved by …" in `credits` only when the user says who approved it and when.
 

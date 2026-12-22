@@ -166,7 +166,7 @@ Question types: single choice, multiple choice, true or false, put in order, and
 | Learning designer | *"Storyboard a 15-minute module for team leaders from these sources. Sign-off first."* | A storyboard with the script, scenes, a question bank with feedback and the scenario tree |
 | Frontline learning lead | *"Make a five-minute phone lesson for store colleagues on reporting a spill in our store app. Here are the screenshots."* | A phone-first lesson with a phone-app walkthrough, checked on a phone screen |
 | Content developer | *"Build it in our brand, captions on, and package it for the LMS."* | The lesson page, subtitles, optional narration, the SCORM package and the results of its checks |
-| Subject expert | Reviews the storyboard or the page, using **Copy reference** in the player's settings to point at a moment | The next version, with a list of what changed |
+| Subject expert | Reviews the storyboard or the page, using **Copy a review reference** in the player's settings menu to point at a moment | The next version, with a list of what changed |
 | Learning technologist | *"Publish the approved version to our learning site."* | The files in the library and a Published row in the Learning catalogue |
 | App maker | Gives Copilot Code the app kit and the prompt | A Learning area in the team's app that lists, plays and records lessons |
 | L&D lead | *"Here are last month's results. Which questions do people miss, and what should we change?"* | A fix list, then updated lessons as new versions |

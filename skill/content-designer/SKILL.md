@@ -165,7 +165,7 @@ User: "Make a five-minute phone lesson for store colleagues on reporting a spill
 - Plain English, UK spelling, sentence case, "you" and "we". Narration sentences of 20 words or fewer; acronyms the
   voice may misread go in `pronounce` (captions keep the written form).
 - Versions: every change is a new file and folder (`v2`, `v3`). Keep `settings.review` on while subject experts
-  review (it adds "Copy ref" to the player) and turn it off for the version learners get.
+  review (it adds "Copy a review reference" to the player's settings menu) and turn it off for the version learners get.
 
 ## Look
 The brand file sets colours, type, the brand device, transitions, elevation and rules; follow its `rules` list. For
