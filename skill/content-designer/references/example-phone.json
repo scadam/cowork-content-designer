@@ -1,0 +1,762 @@
+{
+ "id": "spills-shop-floor",
+ "version": "1",
+ "title": "Spills on the shop floor",
+ "kicker": "Store safety essentials · illustrative sample",
+ "brand": "microsoft",
+ "lang": "en-GB",
+ "summary": "What to do when you find a spill: secure it, sort it, leave it dry and report it in the store app. About six minutes, made for your phone.",
+ "audience": "Store colleagues on the shop floor, in the stockroom and at customer service",
+ "topics": [
+  "health and safety",
+  "slips and trips",
+  "store operations"
+ ],
+ "owner": "Store safety lead (illustrative)",
+ "reviewDue": "2027-06-30",
+ "keyPoints": [
+  "See it: never walk past a spill.",
+  "Secure it: stay with it, keep people away and get signs or a barrier out.",
+  "Sort it: clean it with the right kit and keep people off until the floor is dry; then remove the signs.",
+  "Report it in StoreHub, including near misses and causes you can't fix, such as a leaking chiller."
+ ],
+ "objectives": [
+  {
+   "id": "o1",
+   "text": "Secure a spill straight away"
+  },
+  {
+   "id": "o2",
+   "text": "Clean it and leave the floor dry"
+  },
+  {
+   "id": "o3",
+   "text": "Report it, including the cause"
+  }
+ ],
+ "sources": [
+  {
+   "title": "HSE: Non-fatal injuries at work in Great Britain (RIDDOR, 2025/26)",
+   "date": "19 November 2026",
+   "url": "https://www.hse.gov.uk/statistics/causinj/overview.htm"
+  },
+  {
+   "title": "HSE: Slips and trips in retail",
+   "url": "https://www.hse.gov.uk/retail/slips-and-trips.htm"
+  },
+  {
+   "title": "HSE: Slips and trips, cleaning",
+   "url": "https://www.hse.gov.uk/slips/cleaning.htm"
+  },
+  {
+   "title": "HSE: Slips and trips, information for employees",
+   "url": "https://www.hse.gov.uk/slips/workers.htm"
+  },
+  {
+   "title": "HSE: Preventing slips and trips at work (INDG225, rev2)",
+   "date": "2012",
+   "url": "https://www.hse.gov.uk/pubns/indg225.htm"
+  }
+ ],
+ "credits": "Illustrative sample made with Copilot Cowork. Based on public HSE guidance on slips and trips. Sam, Store 214 and the StoreHub app are invented. Not approved training.",
+ "certNote": "Illustrative sample. Not approved training.",
+ "settings": {
+  "captions": true,
+  "music": false,
+  "navigation": "free",
+  "review": true,
+  "orientation": "auto",
+  "phoneFirst": true
+ },
+ "completion": {
+  "require": [
+   "learn",
+   "show"
+  ]
+ },
+ "pronounce": {
+  "StoreHub": "Store Hub",
+  "RIDDOR": "riddor"
+ },
+ "narration": {
+  "voice": "en-GB-AdaMultilingualNeural",
+  "synthetic": true,
+  "tempo": 0.94
+ },
+ "parts": [
+  {
+   "id": "learn",
+   "kind": "film",
+   "title": "Learn: see it, secure it, sort it",
+   "scenes": [
+    {
+     "id": "intro",
+     "kind": "title",
+     "kicker": "Store safety essentials",
+     "heading": "Spills on the shop floor",
+     "sub": "See it. Secure it. Sort it. Report it.",
+     "say": "Spills are part of shop life. Here's how to handle one safely, in four steps."
+    },
+    {
+     "id": "why",
+     "kind": "stat",
+     "surface": "brand",
+     "kicker": "Why it matters",
+     "heading": "The most common reported injury at work",
+     "value": 29,
+     "suffix": "%",
+     "label": "of non-fatal injuries reported by employers in 2025/26 were slips, trips or falls on the level",
+     "source": "HSE, RIDDOR 2025/26, all industries",
+     "countAt": "s1",
+     "say": "Slips, trips and falls on the level are the most common injury reported at work. In 2025 to 2026 they were 29 percent of them."
+    },
+    {
+     "id": "small",
+     "kind": "statement",
+     "kicker": "In shops",
+     "text": "Even a ==small spill== can cause a ==serious fall==.",
+     "note": "Most slips in shops happen when spills aren't cleaned up quickly, or floors are left wet.",
+     "noteAt": "s2",
+     "say": "Even a small spill can cause a serious fall. In shops, most slips happen when spills aren't cleaned up quickly, or floors are left wet."
+    },
+    {
+     "id": "four",
+     "kind": "steps",
+     "kicker": "When you find a spill",
+     "heading": "Four steps, every time",
+     "lineAt": "s1",
+     "steps": [
+      {
+       "mark": "1",
+       "title": "See it",
+       "text": "Never walk past, even a small one.",
+       "at": "s1"
+      },
+      {
+       "mark": "2",
+       "title": "Secure it",
+       "text": "Stay with it, warn people and get signs or a barrier out.",
+       "at": "s2"
+      },
+      {
+       "mark": "3",
+       "title": "Sort it",
+       "text": "Clean it with the right kit, and leave the floor dry.",
+       "at": "s3"
+      },
+      {
+       "mark": "4",
+       "title": "Report it",
+       "text": "Log it in StoreHub, with the cause.",
+       "at": "s4"
+      }
+     ],
+     "focus": [
+      {
+       "at": "s1"
+      },
+      {
+       "at": "s2"
+      },
+      {
+       "at": "s3"
+      },
+      {
+       "at": "s4"
+      }
+     ],
+     "say": "See it: never walk past, even a small one. Secure it: stay with it, warn people, and get signs or a barrier out. Sort it: clean it with the right kit, and leave the floor dry. Report it in StoreHub, with what caused it."
+    },
+    {
+     "id": "dry",
+     "kind": "compare",
+     "heading": "Wet isn't safe yet",
+     "left": {
+      "title": "Do",
+      "good": true,
+      "items": [
+       {
+        "text": "Stay with the spill and call for the kit",
+        "at": "s1"
+       },
+       {
+        "text": "Keep people off until the floor is dry",
+        "at": "s2"
+       },
+       {
+        "text": "Take the signs away once it's dry",
+        "at": "s3"
+       }
+      ]
+     },
+     "right": {
+      "title": "Avoid",
+      "good": false,
+      "items": [
+       {
+        "text": "Leaving it unguarded to fetch a mop",
+        "at": "s1+0.4"
+       },
+       {
+        "text": "Reopening a damp floor",
+        "at": "s2+0.4"
+       },
+       {
+        "text": "Thinking a sign will stop people",
+        "at": "s4"
+       }
+      ]
+     },
+     "say": "Stay with the spill, and call for the kit rather than leave it. A well-wrung mop still leaves a thin film of water, so keep people off until it's dry. Then take the signs away. And remember: signs only warn people, they don't stop them."
+    },
+    {
+     "id": "close",
+     "kind": "end",
+     "kicker": "Remember",
+     "heading": "See it. Secure it. Sort it. Report it.",
+     "items": [
+      "Never walk past a spill",
+      "Stay with it until it's signed and safe",
+      "Dry before you reopen",
+      "Report it, and the cause"
+     ],
+     "say": "See it, secure it, sort it, report it. Next, see how to report a spill in StoreHub."
+    }
+   ]
+  },
+  {
+   "id": "show",
+   "kind": "walkthrough",
+   "title": "Show me: report a spill",
+   "kicker": "Phone app walkthrough",
+   "intro": "Report a spill in StoreHub, an illustrative store app. Watch it first, try it with hints, then test yourself.",
+   "modes": [
+    "watch",
+    "try",
+    "test"
+   ],
+   "passMark": 80,
+   "objective": "o3",
+   "done": "You reported the spill and its cause. Now test yourself without hints.",
+   "watchIntro": {
+    "kind": "title",
+    "kicker": "Show me · StoreHub (illustrative app)",
+    "heading": "Report a spill",
+    "sub": "Six taps, once the spill is sorted.",
+    "say": "Here's how to report a spill in StoreHub, once it's sorted."
+   },
+   "watchEnd": {
+    "kind": "end",
+    "kicker": "Done",
+    "heading": "Reported, with the cause",
+    "items": [
+     "Type and place recorded",
+     "Cause logged so it gets fixed",
+     "Floor confirmed dry"
+    ],
+    "say": "That's it. The spill is on record, with the cause, so it can be fixed."
+   },
+   "ui": {
+    "device": "phone",
+    "app": "StoreHub",
+    "accent": "#0067B8",
+    "start": "home",
+    "nav": [
+     {
+      "label": "Home",
+      "icon": "home"
+     },
+     {
+      "label": "Tasks",
+      "icon": "task"
+     },
+     {
+      "label": "Alerts",
+      "icon": "bell"
+     },
+     {
+      "label": "Me",
+      "icon": "person"
+     }
+    ],
+    "activeNav": "Home",
+    "views": {
+     "home": {
+      "title": "StoreHub",
+      "actions": [
+       {
+        "id": "search",
+        "icon": "search"
+       }
+      ],
+      "fab": {
+       "id": "report",
+       "text": "Report",
+       "icon": "plus"
+      },
+      "blocks": [
+       {
+        "type": "card",
+        "id": "shift",
+        "icon": "store",
+        "title": "Good morning, Sam",
+        "text": "Store 214 · Shift 08:00 to 16:00",
+        "chip": "On shift",
+        "chipTone": "success"
+       },
+       {
+        "type": "list",
+        "id": "today",
+        "title": "Today",
+        "items": [
+         {
+          "id": "t1",
+          "icon": "box",
+          "title": "Replenish chilled",
+          "sub": "Aisle 7 · by 10:30",
+          "chip": "Due",
+          "chipTone": "warning"
+         },
+         {
+          "id": "t2",
+          "icon": "tag",
+          "title": "Price changes",
+          "sub": "Aisles 2 to 4",
+          "meta": "12"
+         },
+         {
+          "id": "t3",
+          "icon": "walk",
+          "title": "Safety walk",
+          "sub": "Shop floor · by 12:00"
+         }
+        ]
+       }
+      ]
+     },
+     "report": {
+      "title": "Report a hazard",
+      "back": true,
+      "noFab": true,
+      "blocks": [
+       {
+        "type": "text",
+        "text": "What did you find?"
+       },
+       {
+        "type": "chips",
+        "id": "kind",
+        "items": [
+         {
+          "id": "spill",
+          "text": "Spill",
+          "icon": "drop"
+         },
+         {
+          "id": "trip",
+          "text": "Trip hazard",
+          "icon": "alert"
+         },
+         {
+          "id": "damage",
+          "text": "Damage",
+          "icon": "box"
+         },
+         {
+          "id": "other",
+          "text": "Other",
+          "icon": "more"
+         }
+        ]
+       },
+       {
+        "type": "form",
+        "id": "details",
+        "fields": [
+         {
+          "id": "where",
+          "label": "Where is it?",
+          "kind": "select",
+          "placeholder": "Choose a location",
+          "options": [
+           "Aisle 3 – Bakery",
+           "Aisle 7 – Dairy",
+           "Front entrance",
+           "Stockroom"
+          ]
+         },
+         {
+          "id": "cause",
+          "label": "What caused it?",
+          "kind": "select",
+          "placeholder": "Choose a cause",
+          "options": [
+           "Dropped product",
+           "Leaking chiller",
+           "Roof leak",
+           "Not sure"
+          ]
+         },
+         {
+          "id": "dry",
+          "label": "Floor cleaned and dry",
+          "kind": "toggle"
+         }
+        ]
+       },
+       {
+        "type": "buttons",
+        "id": "act",
+        "items": [
+         {
+          "id": "send",
+          "text": "Send report"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "id": "open",
+     "say": "Once the spill is sorted, tap Report on the home screen.",
+     "prompt": "Tap Report.",
+     "target": "fab",
+     "action": "click",
+     "then": {
+      "view": "report"
+     },
+     "hint": "It's the blue button above the menu."
+    },
+    {
+     "id": "kind",
+     "say": "Choose Spill.",
+     "prompt": "Choose Spill.",
+     "target": "chip:spill",
+     "action": "click",
+     "then": {
+      "values": {
+       "kind": "spill"
+      }
+     },
+     "hint": "The first option, with the drop."
+    },
+    {
+     "id": "where",
+     "say": "Choose where it was, so others can check it.",
+     "prompt": "Choose Aisle 7 – Dairy.",
+     "target": "field:where",
+     "action": "select",
+     "value": "Aisle 7 – Dairy",
+     "hint": "Tap Where is it?, then choose the aisle."
+    },
+    {
+     "id": "cause",
+     "say": "Say what caused it. A leaking chiller needs fixing, or the spill will come back.",
+     "prompt": "Choose Leaking chiller.",
+     "target": "field:cause",
+     "action": "select",
+     "value": "Leaking chiller",
+     "hint": "Tap What caused it?",
+     "note": "Report causes you can't fix yourself."
+    },
+    {
+     "id": "dry",
+     "say": "Confirm the floor is cleaned and dry.",
+     "prompt": "Turn on Floor cleaned and dry.",
+     "target": "field:dry",
+     "action": "check",
+     "hint": "The switch on the right."
+    },
+    {
+     "id": "send",
+     "say": "Send the report.",
+     "prompt": "Tap Send report.",
+     "target": "button:send",
+     "action": "click",
+     "then": {
+      "view": "home",
+      "toast": "Report sent. Thank you, Sam."
+     },
+     "hint": "The blue button at the bottom."
+    }
+   ]
+  },
+  {
+   "id": "check",
+   "kind": "assessment",
+   "title": "Check your understanding",
+   "kicker": "Knowledge check",
+   "intro": "Five questions drawn from a bank of twelve, with feedback after each. If you don't pass, review the topics you missed and try again with new questions.",
+   "draw": 5,
+   "passMark": 80,
+   "attempts": 3,
+   "feedback": "immediate",
+   "passText": "You know how to secure, sort and report a spill.",
+   "exhausted": "Your result has been recorded. Please talk it through with your team leader.",
+   "objectives": [
+    {
+     "id": "o1",
+     "text": "Secure a spill straight away"
+    },
+    {
+     "id": "o2",
+     "text": "Clean it and leave the floor dry"
+    },
+    {
+     "id": "o3",
+     "text": "Report it, including the cause"
+    }
+   ],
+   "remediation": {
+    "o1": {
+     "part": "learn",
+     "scene": "four",
+     "until": "dry",
+     "label": "Securing a spill"
+    },
+    "o2": {
+     "part": "learn",
+     "scene": "dry",
+     "until": "close",
+     "label": "Leaving the floor dry"
+    },
+    "o3": {
+     "part": "show",
+     "label": "Reporting in StoreHub"
+    }
+   },
+   "bank": [
+    {
+     "id": "q1",
+     "objective": "o1",
+     "type": "single",
+     "stem": "You find spilt milk across a busy aisle and you don't have a mop. What do you do first?",
+     "options": [
+      {
+       "text": "Stay with it, warn people, and get a colleague to bring signs and the spill kit.",
+       "correct": true,
+       "why": "Keeping people away comes first. Leaving the spill unguarded leaves it for the next person to slip on."
+      },
+      {
+       "text": "Go to the stockroom for a mop and come straight back.",
+       "why": "While you're away, nobody is keeping people clear of the spill."
+      },
+      {
+       "text": "Lay flattened cardboard over it.",
+       "why": "Cardboard on the floor can itself be a slip or trip hazard."
+      },
+      {
+       "text": "Tell the next colleague you see, and carry on.",
+       "why": "Leaving it to someone else is how spills stay on the floor."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "objective": "o1",
+     "type": "single",
+     "stem": "A customer is about to walk through a spill. What should you do?",
+     "options": [
+      {
+       "text": "Warn them now and guide them round it, then secure and clean it.",
+       "correct": true,
+       "why": "Customers need protecting too, and a spill can be hard to see."
+      },
+      {
+       "text": "Nothing: there's a sign nearby.",
+       "why": "Signs only warn people. They don't stop them walking through it."
+      },
+      {
+       "text": "Shout a warning as you go to fetch the mop.",
+       "why": "They may not hear you, and the spill is left unguarded."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "objective": "o2",
+     "type": "single",
+     "stem": "You've mopped the spill, but the floor is still damp. What next?",
+     "options": [
+      {
+       "text": "Keep it signed and blocked, dry it, then remove the signs.",
+       "correct": true,
+       "why": "A damp floor is still slippery. Signs come away only once it's dry."
+      },
+      {
+       "text": "Remove the sign: the spill has gone.",
+       "why": "The floor is still wet, so the risk hasn't gone."
+      },
+      {
+       "text": "Leave the sign and walk away.",
+       "why": "Signs warn people; they don't stop them. Dry it, then take the sign away."
+      },
+      {
+       "text": "Reopen the aisle: you wrung the mop out well.",
+       "why": "Even a well-wrung mop leaves a thin film of water."
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "objective": "o2",
+     "type": "truefalse",
+     "stem": "A well-wrung mop leaves the floor safe to walk on straight away.",
+     "answer": false,
+     "why": "A well-wrung mop still leaves a thin film of water. Keep people off until the floor is dry."
+    },
+    {
+     "id": "q5",
+     "objective": "o2",
+     "type": "truefalse",
+     "stem": "Wet floor signs stop people walking into a spill.",
+     "answer": false,
+     "why": "Signs only warn. A barrier, or you, keeps people away until it's safe."
+    },
+    {
+     "id": "q6",
+     "objective": "o3",
+     "type": "single",
+     "stem": "The same spill keeps coming back from a leaking chiller. What do you report?",
+     "options": [
+      {
+       "text": "The spill and the leaking chiller, so the cause gets fixed.",
+       "correct": true,
+       "why": "Report causes you can't fix yourself, or the spill will keep coming back."
+      },
+      {
+       "text": "Nothing: you cleaned it up.",
+       "why": "Cleaning it doesn't stop it happening again."
+      },
+      {
+       "text": "Only the spill, not the chiller.",
+       "why": "The chiller is the cause. Unless it's reported, nobody will fix it."
+      }
+     ]
+    },
+    {
+     "id": "q7",
+     "objective": "o3",
+     "type": "truefalse",
+     "stem": "If nobody slipped, there's no need to report it.",
+     "answer": false,
+     "why": "Report near misses too. They show where the next fall could happen."
+    },
+    {
+     "id": "q8",
+     "objective": "o3",
+     "type": "single",
+     "stem": "Why log a spill and its cause in StoreHub?",
+     "options": [
+      {
+       "text": "So the cause can be found and fixed before someone falls.",
+       "correct": true,
+       "why": "Reports show patterns, like a chiller that leaks every morning."
+      },
+      {
+       "text": "So someone can be blamed if a customer slips.",
+       "why": "Reporting is about preventing falls, not blame."
+      },
+      {
+       "text": "Only if a customer complains.",
+       "why": "Report every spill you can't prevent, and any cause you can't fix."
+      }
+     ]
+    },
+    {
+     "id": "q9",
+     "objective": "o1",
+     "type": "single",
+     "stem": "You spot a small puddle of water by the entrance. What do you do?",
+     "options": [
+      {
+       "text": "Deal with it now: secure it, then clean it and leave it dry.",
+       "correct": true,
+       "why": "Even a small spill can cause a serious fall."
+      },
+      {
+       "text": "Leave it: it's too small to matter.",
+       "why": "A tiny amount of liquid on a smooth floor is enough to make someone slip."
+      },
+      {
+       "text": "Mention it to a colleague at the end of your shift.",
+       "why": "Never walk past a spill. Someone could slip on it before then."
+      }
+     ]
+    },
+    {
+     "id": "q10",
+     "objective": "o1",
+     "type": "single",
+     "stem": "You're pushing a cage of stock and see a spill in the aisle ahead. What do you do?",
+     "options": [
+      {
+       "text": "Stop, park the cage safely and secure the spill.",
+       "correct": true,
+       "why": "Secure it first, so nobody else walks into it. Don't push or carry stock across a spill."
+      },
+      {
+       "text": "Push the cage through quickly and carry on.",
+       "why": "You'd be walking on a wet floor, and you'd leave the spill for the next person."
+      },
+      {
+       "text": "Go round it and finish your task first.",
+       "why": "Never walk past a spill. Secure it now."
+      }
+     ]
+    },
+    {
+     "id": "q11",
+     "objective": "o2",
+     "type": "single",
+     "stem": "Which is the right way to deal with the spill itself?",
+     "options": [
+      {
+       "text": "Clean it straight away with the right kit, so it doesn't spread, and leave the floor dry.",
+       "correct": true,
+       "why": "Prompt spot cleaning stops it spreading, and a dry floor is a safe floor."
+      },
+      {
+       "text": "Spread it thin with a wet mop so it dries faster.",
+       "why": "A wet mop spreads the spill and leaves more of the floor wet."
+      },
+      {
+       "text": "Leave it for the cleaning team's next round.",
+       "why": "Spills need cleaning promptly. Waiting leaves it for someone to slip on."
+      }
+     ]
+    },
+    {
+     "id": "q12",
+     "objective": "o3",
+     "type": "single",
+     "stem": "What should your spill report in StoreHub include?",
+     "options": [
+      {
+       "text": "Where it was, what caused it, and that the floor is now dry.",
+       "correct": true,
+       "why": "The location and cause help the store fix the problem and spot patterns."
+      },
+      {
+       "text": "Just the word 'spill'.",
+       "why": "Without the place and the cause, nobody can check it or fix what caused it."
+      },
+      {
+       "text": "The name of whoever caused it.",
+       "why": "Reporting is about fixing causes, not blaming people."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "checks": [
+  "Confirm your store's spill procedure: who stays with a spill, where spill kits are kept, and when to call for help.",
+  "The 29% figure is all slips, trips and falls on the level across all industries (RIDDOR 2025/26), not only spills or retail.",
+  "StoreHub is an invented app. Rebuild the walkthrough from screenshots of the app your colleagues actually use, with its real labels.",
+  "Broken glass, freezer ice, chemical and body-fluid spills need your own procedures; this lesson doesn't cover them."
+ ]
+}

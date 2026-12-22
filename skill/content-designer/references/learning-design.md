@@ -17,6 +17,7 @@ These rules turn a request into learning that changes what people do. They apply
 | Judgement in a conversation or a case | Branching scenario (3 or 4 decisions, every wrong turn recoverable) |
 | Evidence that people know it (compliance, sign-off) | Knowledge check: question bank, pass mark, retries, review of weak topics |
 | A whole topic | Module: film, walkthrough, practice and check in one page, with SCORM for the LMS |
+| A task or rule for first-line workers, learnt on a phone | Phone-first lesson: a short film, a phone-app walkthrough and 4 or 5 questions, 3 to 7 minutes in all (section 13) |
 | SME and stakeholder sign-off | Storyboard first (the builder writes it from the lesson) |
 
 ## 3. Films: how people learn from pictures and words
@@ -89,3 +90,19 @@ These rules turn a request into learning that changes what people do. They apply
 1. Recover the source: `build.py --extract "<published page>.html" > lesson.json`.
 2. Change only what the new source requires; list every change.
 3. Raise `version`, rebuild, check, and publish as a new file. Keep the old one.
+
+## 13. First-line workers and phones
+
+First-line workers learn in short gaps on shift, often on a shared or personal phone, often without sound.
+
+- One task or rule per lesson, 3 to 7 minutes in all. Lead with the moment it matters ("When you find a spill").
+- Show the task in the app people use on shift, with a phone-app walkthrough (`ui.device: "phone"`), so the first real
+  attempt is not the first attempt.
+- Captions on and readable without sound. Narration helps but must never be needed.
+- Big, simple screens: headings of 8 words or fewer, at most 4 cards or bullets, each of 8 words or fewer, one focus at
+  a time. Check the phone contact sheet before the laptop one.
+- Questions about what to do on the shop floor, the warehouse aisle or the doorstep, with real mistakes as wrong
+  answers. A bank of at least 8 so a retry is fresh.
+- Plain words; avoid head-office language and acronyms. Real situations and invented people.
+- Publish to the place people already go: the app they use on shift (through the SharePoint catalogue) or the LMS.
+  Review dates matter: frontline procedures change often, so fill in `owner` and `reviewDue`.

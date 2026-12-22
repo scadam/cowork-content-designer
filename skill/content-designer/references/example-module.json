@@ -1,10 +1,18 @@
 {
  "id": "vulnerability-module",
- "version": "2",
+ "version": "3",
  "title": "Supporting customers in vulnerable circumstances",
  "kicker": "Customer care essentials · illustrative sample",
  "brand": "microsoft",
  "lang": "en-GB",
+ "summary": "Spot the signs that a customer may need more support, respond with care, record it properly and check your understanding. Film, walkthrough, scenario and scored check.",
+ "topics": [
+  "customer care",
+  "vulnerability",
+  "regulated services"
+ ],
+ "owner": "Customer care learning lead (illustrative)",
+ "reviewDue": "2027-06-30",
  "audience": "Customer service colleagues on regulated client contracts (contact centre, collections, customer care)",
  "objectives": [
   {

@@ -1,6 +1,6 @@
 # Lesson format (lesson.json)
 
-One JSON file describes a lesson. `build.py` turns it into one HTML page. Copy `example-module.json` and change it; never reuse its names, story or wording.
+One JSON file describes a lesson. `build.py` turns it into one HTML page that lays itself out for a phone (portrait) or a laptop (landscape). Copy `example-phone.json` (phone-first, with a phone-app walkthrough) or `example-module.json` (laptop-first, with a desktop walkthrough and a scenario) and change it; never reuse their names, story or wording.
 
 ## Top level
 
@@ -10,10 +10,13 @@ One JSON file describes a lesson. `build.py` turns it into one HTML page. Copy `
 | `brand` | Brand file name: `"microsoft"` loads `brand-microsoft.json` (the default look); `"neutral"` is a plain look; your own `brand-<name>.json` loads with `"<name>"`. Omit for the neutral look. |
 | `lang` | `"en-GB"` unless the audience reads another language. |
 | `audience`, `objectives` | Who it is for; 2 to 4 objectives `{id, text}` in plain words ("The four drivers"). |
+| `summary` | One or two sentences for the catalogue card: what the lesson helps people do, and its length. |
+| `keyPoints` | 3 or 4 take-aways in full sentences (catalogue row and search). Defaults to the end scene's items. |
+| `topics`, `owner`, `reviewDue` | Catalogue details: topics as a list of words, the content owner's role, and the review date (`"2027-06-30"`). |
 | `sources` | Every source the facts came from: `{title, date, url}`. Shown in the transcript. For an attached file, give its title and the version or date as written in it, and leave `url` out. |
 | `checks` | Points a subject expert must confirm: anything inferred, assumed or not in the sources. Printed at the top of the storyboard. |
 | `credits` | One line in the footer: who made it, what it is based on, "Illustrative" or "Approved by …". |
-| `settings` | `captions` (default true), `music` (default false), `navigation` ("free" or "linear"), `review` (true shows a "Copy ref" button for reviewers: on for drafts, off for the version that goes to the LMS). |
+| `settings` | `captions` (default true), `music` (default false), `navigation` ("free" or "linear"), `review` (true shows a "Copy ref" button for reviewers: on for drafts, off for the version learners get), `orientation` (`"auto"`, the default, turns portrait on narrow, tall screens; `"portrait"` or `"landscape"` fix it), `phoneFirst` (true for first-line workers: the catalogue row says "Phone first"). |
 | `completion` | `{"require": ["film", "show"]}`: the parts that must be done before the lesson counts as complete. When there is an assessment, it must also be passed, whether or not it is listed. |
 | `pronounce` | Words the voice should say differently: `{"FCA": "F C A", "TEXAS": "Texas"}`. Captions keep the written form. |
 | `narration` | `{voice, synthetic, tempo}`. `tempo` 0.94 slows the voice 6% for learners (pitch unchanged). With narration off, leave `narration` and `pronounce` out; captions still come from `say`. |
@@ -33,7 +36,7 @@ Leave `dur` out: the scene lasts as long as its narration plus a short tail. Wit
 
 Every scene has `kind`, optional `id` (needed for remediation links), `say`, `transition` and `surface` ("brand" the brand colour, "light" white, "accent" a light tint). Title, section and end scenes default to brand; all others to light.
 
-Transitions: `none`, `fade`, `rise` (fades in and rises gently; the Microsoft default), `wipe`, `wipe-up`, `zoom` (crash zoom), `carousel`. Leave `transition` out to use the brand's default. Reduced-motion users always get a fade.
+Transitions: `none`, `fade`, `rise` (fades in and rises gently; the Microsoft default), `slide`, `wipe`, `wipe-up`, `zoom` (crash zoom), `carousel`. Leave `transition` out to use the brand's default. Reduced-motion users always get a fade.
 
 | kind | Fields |
 |---|---|
@@ -41,18 +44,18 @@ Transitions: `none`, `fade`, `rise` (fades in and rises gently; the Microsoft de
 | `section` | `number` ("02"), `heading`, `sub`. |
 | `statement` | `text` with `==focus==` words (a focus bar draws under them at `focusAt` [times]), `textAt`, `kicker`, `note`, `noteAt`, `size`. |
 | `bullets` | `heading`, `kicker`, `items`: strings or `{text, sub, icon, at}`. |
-| `cards` | `heading`, `cards`: `{icon, title, text, mark, at}` (2 to 6), `cols`, `focus`: `[{at, i}]` moves the highlight. |
+| `cards` | `heading`, `cards`: `{icon, title, text, mark, at}` (2 to 6), `cols`, `colsPortrait` (default 1 for up to 4 cards, else 2), `focus`: `[{at, i}]` moves the highlight. |
 | `steps` | `heading`, `steps`: `{mark, title, text, at}` (3 to 6), `lineAt`, `focus`: `[{at, i}]`. Good for acronyms and processes. |
 | `compare` | `heading`, `left` and `right`: `{title, good, at, items: [{text, at}]}`. Do/avoid, before/after, myth/fact. |
-| `stat` | `heading`, `value`, `prefix`, `suffix`, `dp`, `label`, `source`, `countAt`. Only with a sourced number. |
+| `stat` | `heading`, `kicker`, `value`, `prefix`, `suffix` (`"%"` draws a ring), `dp`, `label`, `source`, `countAt`. Only with a sourced number. |
 | `quote` | `text`, `by`, `role`. Only real, approved quotes; otherwise a clearly invented persona. |
 | `chat` | `heading`, `title` ("Call in progress"), `meta`, `channel` ("phone" or "chat"), `messages`: `{from: "customer"|"agent", name, text, at}` (at most 4). |
-| `custom` | `svg`: an SVG fragment drawn on the 1600 × 900 canvas, `alt` (required). Animate any element with `data-in="s2"`, `data-anim="up|left|right|fade|pop|draw|count"`, `data-dur`, `data-out`, `data-count="47"` (+ `data-suffix`), `data-focus="s3"` (fill turns to the focus colour). Scripts and links are stripped. |
+| `custom` | `svg`: an SVG fragment drawn on the 1600 × 900 canvas; `svgPortrait`: the same picture drawn for the 900 × 1600 portrait canvas (without it, the landscape drawing is scaled to fit, and the builder adds a note); `alt` (required). Animate any element with `data-in="s2"`, `data-anim="up|left|right|fade|pop|draw|count"`, `data-dur`, `data-out`, `data-count="47"` (+ `data-suffix`), `data-focus="s3"` (fill turns to the focus colour). Scripts and links are stripped. |
 | `end` | `kicker`, `heading`, `items` (3 or 4 take-aways), `itemAt`. |
 
 Icons (24 px line style): health, life, resilience, capability, chat, thank, explain, info, consent, ask, signpost, headset, phone, person, people, check, cross, alert, lock, doc, clock, search, flag, pound, money, wallet, home, bulb, list, arrow, mail, calendar, heart, star, quote, award, retry, gear, target, eye, ear, shield, play, pause, edit, save, tick, plus, book.
 
-Layout limits: the stage is 1600 × 900; the bottom 150 is kept for captions. Headings wrap to 2 lines and shrink to fit; check the frames.
+Layout limits: landscape is 1600 × 900 with a 120 margin, content between y 172 and 772, and the bottom kept for captions; portrait is 900 × 1600 with a 64 margin, content between y 240 and 1350. Every built-in scene has both layouts: cards stack, steps run down the screen, compare columns stack. Headings wrap and shrink to fit. The layout check in `--check` fails a build when text runs off the stage or overlaps in either orientation, and warns when text sits in the caption area or would be smaller than about 11 px on a 390 px wide phone.
 
 ## Walkthrough parts: `{"kind": "walkthrough", "ui", "steps", "modes"}`
 
@@ -82,6 +85,32 @@ Optional `watchIntro` and `watchEnd` scenes (title and end), `startState`, `pass
 
 Draw only screens you have screenshots of, with their real labels, or label the system as illustrative. Never put real customer data on a screen.
 
+On a portrait screen a desktop walkthrough keeps its layout: the camera follows each action automatically and Try and Test zoom to the current target.
+
+### Phone-app walkthroughs: `"ui": {"device": "phone", ...}`
+
+For tasks done in a phone app (most first-line work). The screen is drawn as a phone with a status bar (`time`, default "9:41"), an app bar and optional bottom navigation; in landscape the phone stands beside the step heading.
+
+`ui`: `device: "phone"`, `app`, `accent`, `barColor`, `barInk`, `background`, `nav` [`{label, icon}`] (bottom navigation), `activeNav`, `start`, `views` {name: view}.
+
+A view: `title`, `back` (true shows a back arrow), `actions` [`{id, icon}`] (app bar icons), `tabs` [labels], `activeTab`, `fab` `{id, text, icon}` (floating action button), `noFab`, `blocks`:
+
+| block `type` | Fields |
+|---|---|
+| `heading`, `text` | `text` |
+| `alert` | `tone` (info, warning, success, error), `text` |
+| `card` | `id`, `icon`, `title`, `text`, `chip`, `chipTone` |
+| `kv` | `title`, `rows` [[label, value]] |
+| `list` | `id`, `title`, `items`: `{id, icon, title, sub, meta, chip, chipTone}` |
+| `chips` | `id`, `items`: `{id, text, icon}` (choose one) |
+| `form` | `id`, `fields`: `{id, label, kind: text|textarea|select|date|toggle|checkbox|photo, options, placeholder, value, required}` |
+| `photo` | `id`, `title`, `text` (a photo placeholder; never a real photo of a person) |
+| `progress` | `steps` [labels], `current` |
+| `buttons` | `items`: `{id, text, style}` |
+| `divider` | none |
+
+Phone targets: `fab`, `back`, `nav:<label>`, `tab:<label>`, `action:<id>`, `chip:<id>`, `item:<id>`, `field:<id>`, `option:<fieldId>:<option>`, `button:<id>`, `block:<id>`. A `select` field opens a bottom sheet of its options; `then.toast` shows a message at the foot of the screen.
+
 ## Assessment parts: `{"kind": "assessment"}`
 
 `draw` (questions per attempt), `passMark` (%), `attempts` (3 unless the user says otherwise), `feedback` ("immediate"), `objectives` [{id, text}], `bank` [questions], `remediation` {objective: {part, scene, until, label}}, `intro`, `passText`, `exhausted` (what learners see once attempts run out).
@@ -110,11 +139,15 @@ A node: `say` (what the other person says), `prompt`, `choices`: `{text, score (
 
 ```
 python3 build.py lesson.json "Title - film v1.html" --tts-script turns.json     # narration lines to voice
+python3 build.py lesson.json "Title - module v1.html" --narration voice.mp3 --check --scorm 1.2 --package package --site-url "https://contoso.sharepoint.com/sites/Learning" --library-path "/Shared Documents/Learning content"   # publishing package
+python3 build.py --player-kit app-kit                                            # content-designer-player.js for apps
 python3 build.py lesson.json "Title - film v1.html" --narration voice.mp3 --sidecars side --frames frames --check --scorm 1.2 --script "Title - storyboard v1.md"
 python3 build.py --extract "Published lesson.html" > lesson.json                  # edit a published lesson
 ```
 
-`--kbps` sets the narration bit rate (64 by default; 40 keeps a narrated module near 1 MB). `NOT BUILT` or `CHECKS FAILED` lists what to fix. Warnings are worth reading. Subtitle files (.vtt, .srt), the .m4a and a zip of all three (`... - audio and subtitles.zip`, the one to publish) are written only for narrated builds. `--check` runs the page's self-test (every scene, every walkthrough step, every question answerable, remediation links, scenario paths) and, with `--scorm`, a test LMS session.
+`--kbps` sets the narration bit rate (64 by default; 40 keeps a narrated module near 1 MB). `NOT BUILT` or `CHECKS FAILED` lists what to fix. Warnings are worth reading. Subtitle files (.vtt, .srt), the .m4a and a zip of all three (`... - audio and subtitles.zip`, the one to publish) are written only for narrated builds. `--check` runs the page's self-test (every scene, every walkthrough step, every question answerable, remediation links, scenario paths, and the layout check in both orientations) and, with `--scorm`, a test LMS session. `--frames` writes laptop frames (1300 × 900) to the folder and phone frames (412 × 892) to its `phone` subfolder, with a contact sheet for each. `--package` writes the publishing package described in `publishing.md`.
+
+Page address options (after `#`): `part=<id>` opens a part, `t=<seconds>` a moment, `orient=portrait|landscape` fixes the layout, `chrome=0` shows the stage alone (for posters), `selftest` runs the self-test.
 
 ## Brand files (`brand-<name>.json`)
 

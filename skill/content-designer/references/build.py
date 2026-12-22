@@ -4,7 +4,8 @@
   python3 build.py --extract "Published lesson.html" > lesson.json     (recover the editable source)
   python3 build.py lesson.json "Out.html" [--brand brand.json] [--narration voice.mp3]
           [--sidecars DIR] [--scorm 1.2|2004] [--frames DIR] [--check] [--tts-script turns.json]
-          [--script storyboard.md] [--quiet]
+          [--script storyboard.md] [--package DIR] [--player-kit DIR] [--kbps N] [--quiet]
+  python3 build.py --player-kit DIR        (only the app player module, no lesson)
 
 Checks the design (timing, captions, questions, branching, contrast), resolves every animation time
 against the narration (measured from the voice file, or estimated from the words), builds the
@@ -14,7 +15,7 @@ SCORM and, with --check, renders still frames and runs the page's self-test in h
 import json, sys, os, re, html, base64, subprocess, tempfile, shutil, zipfile, glob, math, copy, argparse, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ENGINE_VERSION = "1.0.0"
+ENGINE_VERSION = "3.0.0"
 CPS = 14.5          # estimated speaking rate, characters per second (en-GB neural voice, normal pace)
 LEAD, GAP, TAIL = 0.6, 0.45, 0.9
 CAP_MAX = 84        # characters per caption cue (two lines of about 42)
@@ -57,7 +58,10 @@ def chunk(text, maxlen=CAP_MAX):
         pos = m.end()
         a, b = text[:pos].strip(), text[pos:].strip()
         if not a or not b: continue
-        score = abs(pos - mid) - (12 if m.group(0)[0] in ",;:\u2013\u2014-" else 0)
+        score = abs(pos - mid)
+        if m.group(0)[0] in ",;:\u2013\u2014-" and min(len(a), len(b)) >= 14:
+            score -= max(12, 0.3 * len(text))      # prefer a clause break to a mid-phrase one
+        if max(len(a), len(b)) > maxlen: score += 0.5 * (max(len(a), len(b)) - maxlen)
         if score < bestscore: best, bestscore = pos, score
     if best is None: return [text[:maxlen], text[maxlen:]]
     return chunk(text[:best], maxlen) + chunk(text[best:], maxlen)
@@ -91,6 +95,9 @@ def check_theme(t):
         chk(f"{sn} secondary text", s.get("muted"), s.get("bg"), 4.5)
         chk(f"{sn} card text", s.get("cardInk") or s.get("ink"), s.get("card"), 4.5)
         if sn != "light": chk(f"{sn} focus text (kickers)", s.get("focus"), s.get("bg"), 4.5)
+        else: chk(f"{sn} kickers and accents", s.get("kicker") or s.get("focus"), s.get("bg"), 4.5)
+        chk(f"{sn} card secondary text", s.get("cardMuted") or s.get("muted"), s.get("card"), 4.5)
+        if s.get("bg2"): chk(f"{sn} text on gradient end", s.get("ink"), s.get("bg2"), 4.5)
         chk(f"{sn} step marks", s.get("markInk"), s.get("mark"), 4.5)
         chk(f"{sn} own messages", s.get("bubbleInk"), s.get("bubble"), 4.5); chk(f"{sn} own message names", s.get("bubbleName"), s.get("bubble"), 4.5)
     cap = t.get("caption", {}); chk("captions", cap.get("ink"), cap.get("bg"), 4.5)
@@ -307,7 +314,7 @@ def build_watch(part, lines, li_map):
             cam.append({"at": 0.25, "region": target, "dur": 1.0})
             if (st.get("then") or {}).get("view") or (st.get("then") or {}).get("toast"):
                 cam.append({"at": round(t_after + 0.25, 3), "region": "full", "dur": 0.9})
-        sc = {"kind": "screen", "id": st.get("id", f"step{i+1}"), "uiRef": part["id"], "states": states, "cursor": cursor, "camera": cam, "badge": f"Step {i+1} of {len(part.get('steps', []))}",
+        sc = {"kind": "screen", "id": st.get("id", f"step{i+1}"), "uiRef": part["id"], "states": states, "cursor": cursor, "camera": cam, "badge": f"Step {i+1} of {len(part.get('steps', []))}", "title": st.get("prompt") or plain(st.get("say", "")),
               "typing": typing, "transition": "none" if (i > 0 or not part.get("watchIntro")) else "fade", "alt": plain(st.get("say", ""))}
         if st.get("note"): sc["callouts"] = [{"at": round(t_after + 0.35, 3), "target": target, "text": st["note"]}]
         need = max(last_end + TAIL, end_action + 1.0, (t_after + 2.6) if st.get("note") else 0)
@@ -338,19 +345,32 @@ def validate(spec):
                 if s.get("kind") not in ("title", "section", "statement", "bullets", "cards", "steps", "compare", "stat", "quote", "chat", "end", "custom", "screen"):
                     err(f"{p['id']} scene {i+1}: unknown kind {s.get('kind')}")
                 if s.get("kind") == "custom" and not s.get("alt"): warn(f"{p['id']} scene {i+1}: custom illustration has no alt text")
+                if s.get("kind") == "custom" and not s.get("svgPortrait") and (spec.get("settings") or {}).get("orientation") != "landscape": INFO.append(f"{p['id']} scene {i+1}: custom illustration has no svgPortrait, so phones show it scaled down")
                 if s.get("kind") == "cards" and len(s.get("cards", [])) > 6: warn(f"{p['id']} scene {i+1}: more than 6 cards will be cramped")
-                if s.get("kind") == "chat" and len(s.get("messages", [])) > 4: warn(f"{p['id']} scene {i+1}: more than 4 chat messages may run off the screen")
+                if s.get("kind") == "chat" and len(s.get("messages", [])) > 6: warn(f"{p['id']} scene {i+1}: more than 6 chat messages is a lot to follow; the oldest scroll out of view")
         if k == "walkthrough":
             ui = p.get("ui") or {}
             if not ui.get("views"): err(f"walkthrough {p['id']}: no ui views")
-            fields, buttons, tabs = set(), set(), set()
+            fields, buttons, tabs, extra = set(), set(), set(), set()
+            phone = ui.get("device") == "phone"
+            if ui.get("fab"): extra |= {"fab", "button:" + ui["fab"].get("id", "fab")}
+            for a in ui.get("actions", []): extra.add("action:" + a.get("id", ""))
             for vn, v in (ui.get("views") or {}).items():
                 for t in v.get("tabs", []): tabs.add("tab:" + t)
+                if v.get("back"): extra.add("back")
+                if v.get("fab"): extra |= {"fab", "button:" + v["fab"].get("id", "fab")}
+                for a in v.get("actions", []): extra.add("action:" + a.get("id", ""))
                 for b in v.get("blocks", []):
-                    for f in b.get("fields", []): fields.add("field:" + f["id"])
+                    for f in b.get("fields", []):
+                        fields.add("field:" + f["id"])
+                        for o in f.get("options", []): extra.add(f"option:{f['id']}:{o}")
+                    if b.get("type") == "photo" and b.get("id"): fields.add("field:" + b["id"])
                     for it in b.get("items", []) if b.get("type") == "buttons" else []: buttons.add("button:" + it["id"])
-            navs = {"nav:" + n for n in ui.get("nav", [])}
-            known = fields | buttons | tabs | navs
+                    for i2, it in enumerate(b.get("items", []) if b.get("type") == "list" else []): extra.add("item:" + str(it.get("id", i2)))
+                    for it in b.get("items", []) if b.get("type") == "chips" else []: extra.add("chip:" + (it if isinstance(it, str) else str(it.get("id") or it.get("text"))))
+                    if b.get("id"): extra.add("block:" + b["id"])
+            navs = {"nav:" + (n if isinstance(n, str) else n.get("label", "")) for n in ui.get("nav", [])}
+            known = fields | buttons | tabs | navs | extra
             for i, st in enumerate(p.get("steps", [])):
                 if st.get("target") not in known and not str(st.get("target", "")).startswith(("block:", "row:", "toast")):
                     err(f"walkthrough {p['id']} step {i+1}: target '{st.get('target')}' is not on any screen")
@@ -523,7 +543,7 @@ def dump(url, budget=8000):
 
 def frames(page, spec, d):
     os.makedirs(d, exist_ok=True)
-    for f in glob.glob(os.path.join(d, "*.png")): os.remove(f)
+    for f in glob.glob(os.path.join(d, "*.png")) + glob.glob(os.path.join(d, "phone", "*.png")): os.remove(f)
     jobs = []
     for p in spec["parts"]:
         if p["kind"] in ("film", "walkthrough"):
@@ -541,10 +561,17 @@ def frames(page, spec, d):
             jobs += [(f"part={p['id']}&show=results&pass=0", f"{p['id']}_fail"), (f"part={p['id']}&show=results&pass=1", f"{p['id']}_pass"), (f"part={p['id']}&show=cert", f"{p['id']}_cert")]
         if p["kind"] == "scenario":
             jobs += [(f"part={p['id']}&show=1", f"{p['id']}_n0"), (f"part={p['id']}&show=1&path=0", f"{p['id']}_n1")]
-    for h, name in jobs: shot(page, h, os.path.join(d, name + ".png"))
-    return sheet(d)
+    orient = (spec.get("settings") or {}).get("orientation", "auto")
+    if orient != "portrait":
+        for h, name in jobs: shot(page, h + "&orient=landscape", os.path.join(d, name + ".png"))
+    out = sheet(d) or []
+    if orient != "landscape":
+        pd = os.path.join(d, "phone"); os.makedirs(pd, exist_ok=True)
+        for h, name in jobs: shot(page, h + "&orient=portrait", os.path.join(pd, name + ".png"), 412, 892)
+        out += sheet(pd, (230, 498), 7) or []
+    return out
 
-def sheet(d):
+def sheet(d, size=(520, 360), cols=4):
     try:
         from PIL import Image, ImageDraw
     except Exception:
@@ -552,15 +579,15 @@ def sheet(d):
     pngs = sorted(glob.glob(os.path.join(d, "*.png")))
     pngs = [p for p in pngs if not os.path.basename(p).startswith("_sheet")]
     if not pngs: return None
-    tw_, th_ = 520, 360; cols = 4; out = []
-    for start in range(0, len(pngs), 16):
-        batch = pngs[start:start + 16]; rows = math.ceil(len(batch) / cols)
+    tw_, th_ = size; out = []; per = cols * 4 if cols > 4 else 16
+    for start in range(0, len(pngs), per):
+        batch = pngs[start:start + per]; rows = math.ceil(len(batch) / cols)
         S_ = Image.new("RGB", (cols * tw_, rows * (th_ + 26)), "white"); D = ImageDraw.Draw(S_)
         for i, p in enumerate(batch):
             im = Image.open(p).convert("RGB"); im.thumbnail((tw_, th_))
             x, y = (i % cols) * tw_, (i // cols) * (th_ + 26)
             S_.paste(im, (x, y)); D.text((x + 6, y + th_ + 6), os.path.basename(p)[:-4], fill=(0, 0, 0))
-        f = os.path.join(d, f"_sheet{start//16+1}.png"); S_.save(f); out.append(f)
+        f = os.path.join(d, f"_sheet{start//per+1}.png"); S_.save(f); out.append(f)
     return out
 
 def selftest(page):
@@ -577,6 +604,17 @@ def selftest(page):
         if p.get("kind") == "scenario" and not p.get("reachesEnd"): err(f"scenario {p['id']}: the best path never reaches an end")
         for r in p.get("remediationTargets", []):
             if not r.endswith(":ok"): err(f"assessment {p['id']}: remediation target {r}")
+    if res.get("layoutError"): warn("layout check could not run: " + res["layoutError"][:300])
+    seen = set()
+    for it in res.get("layout", []):
+        key = (it["o"], it["part"], str(it["scene"]), it["issue"])
+        if key in seen: continue
+        seen.add(key)
+        where = f"{it['o']} · {it['part']} scene {it['scene']} ({it['kind']})"
+        if it["issue"] == "off-screen": err(f"{where}: text runs off the screen: {it['text']}")
+        elif it["issue"] == "overlap": err(f"{where}: text overlaps: {it['text']}")
+        elif it["issue"] == "caption-zone": warn(f"{where}: text sits where captions appear: {it['text']}")
+        elif it["issue"] == "small-text": warn(f"{where}: text is small on that screen ({it.get('px')} px): {it['text']}")
     return res
 
 MANIFEST12 = """<?xml version="1.0" encoding="UTF-8"?>
@@ -634,7 +672,8 @@ setTimeout(()=>{document.getElementById('log').textContent=JSON.stringify({calls
 def scorm_test(page, ver):
     d = tempfile.mkdtemp(); shutil.copy(page, os.path.join(d, "lesson.html"))
     open(os.path.join(d, "harness.html"), "w").write(HARNESS.replace("__V2004__", "true" if ver == "2004" else "false"))
-    port = 8765 + (os.getpid() % 200)
+    import socket
+    with socket.socket() as so: so.bind(("127.0.0.1", 0)); port = so.getsockname()[1]   # a free port
     srv = subprocess.Popen([sys.executable, "-m", "http.server", str(port), "--bind", "127.0.0.1"], cwd=d, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
         import time; time.sleep(0.8)
@@ -655,6 +694,138 @@ def scorm_test(page, ver):
     if not ok: err(f"SCORM {ver} test failed: {summary}")
     return summary
 
+
+# ------------------------------------------------------------------ app player module and publishing package
+def between(s, a, z):
+    i = s.index(a) + len(a); return s[i:s.index(z, i)]
+def player_kit(d):
+    """Write content-designer-player.js: the same player as the lesson pages, as an ES module that mounts into a
+    shadow root. Apps (Copilot Code on Copilot Managed Runtime, Power Apps code apps) bundle it, so it runs under
+    their default content security policy (script-src 'self'), and feed it the lesson's .player.json."""
+    os.makedirs(d, exist_ok=True)
+    eng = open(os.path.join(HERE, "engine.html"), encoding="utf-8").read()
+    css = between(eng, "/*CDCSS-START*/", "/*CDCSS-END*/").strip()
+    markup = between(eng, "<!--CDMARKUP-START-->", "<!--CDMARKUP-END-->").strip()
+    mount = between(eng, "/*CDMOUNT-START*/", "/*CDMOUNT-END*/").strip()
+    js = (f"/* Content Designer player {ENGINE_VERSION}: ES module for apps (Copilot Code / Copilot Managed Runtime, Power Apps code apps).\n"
+          "   No dependencies. mountLesson(host, spec, options) renders a lesson into a shadow root on host and reports\n"
+          "   events (ready, progress, answered, scored, completed, state) through options.onEvent. */\n"
+          f"const CD_CSS = {json.dumps(css)};\nconst CD_MARKUP = {json.dumps(markup)};\n{mount}\n"
+          "export function mountLesson(host, spec, options) {\n"
+          "  if (!host) throw new Error('mountLesson: a host element is required');\n"
+          "  if (!spec || !Array.isArray(spec.parts)) throw new Error('mountLesson: spec is not a content designer player spec (.player.json)');\n"
+          "  const root = host.shadowRoot || host.attachShadow({ mode: 'open' });\n"
+          "  root.innerHTML = '<style>:host{display:block;position:relative;width:100%;height:100%;overflow:hidden;contain:content}' + CD_CSS + '</style>' + CD_MARKUP;\n"
+          "  return CDMount(root, spec, Object.assign({ tracking: 'host' }, options || {}, { embedded: true, host: host }));\n"
+          "}\n"
+          f"export const PLAYER_VERSION = {json.dumps(ENGINE_VERSION)};\n")
+    p = os.path.join(d, "content-designer-player.js"); open(p, "w", encoding="utf-8").write(js)
+    return p
+
+def slug(s): return re.sub(r"[^a-z0-9]+", "-", str(s).lower()).strip("-")[:60] or "lesson"
+def lesson_format(spec):
+    kinds = [p["kind"] for p in spec["parts"]]
+    if len(kinds) > 1: return "Module"
+    return {"film": "Film", "walkthrough": "Walkthrough", "assessment": "Knowledge check", "scenario": "Scenario"}.get(kinds[0], "Module")
+def lesson_minutes(spec):
+    secs = 0.0
+    for p in spec["parts"]:
+        if p.get("total"): secs += p["total"]
+        if p["kind"] == "walkthrough": secs += 15 * len(p.get("steps", []))      # try it and test yourself
+        if p["kind"] == "assessment": secs += 30 * min(p.get("draw", len(p.get("bank", []))), len(p.get("bank", [])))
+        if p["kind"] == "scenario": secs += 25 * len(p.get("nodes", {}))
+    return max(1, math.ceil(secs / 60))
+def key_points(spec):
+    if spec.get("keyPoints"): return [plain(x) for x in spec["keyPoints"]]
+    for p in reversed(spec["parts"]):
+        for sc in reversed(p.get("scenes", []) if p["kind"] == "film" else []):
+            if sc.get("kind") == "end" and sc.get("items"): return [plain(x) for x in sc["items"]]
+    return []
+def package(page, spec, source, d, scorm_zip=None, storyboard_path=None, site_url="", library_path="/Shared Documents/Learning content"):
+    """The publishing package for SharePoint and apps: page, player data, source, posters, captions, transcript,
+    storyboard, SCORM and manifest.json (the catalogue row)."""
+    os.makedirs(d, exist_ok=True)
+    lid = slug(spec.get("id") or spec["title"]); ver = str(spec.get("version", "1"))
+    files = {}
+    def put(name, data=None, src=None):
+        p = os.path.join(d, name)
+        if src: shutil.copy(src, p)
+        else: open(p, "w" if isinstance(data, str) else "wb", **({"encoding": "utf-8"} if isinstance(data, str) else {})).write(data)
+        files[name] = os.path.getsize(p)
+    put(f"{lid}.html", src=page)
+    put(f"{lid}.player.json", json.dumps(spec, ensure_ascii=False, separators=(",", ":")))
+    put(f"{lid}.source.json", json.dumps(source, ensure_ascii=False, indent=1))
+    first = next((p for p in spec["parts"] if p["kind"] in ("film", "walkthrough")), None)
+    if first:
+        sc0 = (first.get("scenes") if first["kind"] == "film" else first.get("watch")) or [{}]
+        t = round(min(4.0, max(0.5, sc0[0].get("dur", 4) * 0.85)), 2)
+        h = f"part={first['id']}&t={t}&chrome=0"
+    else:
+        h = f"part={spec['parts'][0]['id']}&show=menu&chrome=0"
+    if CHROME:
+        setup_fonts()
+        for name, hh, w, ht in (("poster-landscape", "&orient=landscape", 1280, 720), ("poster-portrait", "&orient=portrait", 540, 960)):
+            png = os.path.join(d, name + ".png"); jpg = os.path.join(d, name + ".jpg")
+            shot(page, h + hh, png, w, ht)
+            if not os.path.exists(png): continue
+            try:   # posters travel as data: URLs inside apps, so keep them small
+                from PIL import Image
+                Image.open(png).convert("RGB").save(jpg, "JPEG", quality=84, optimize=True, progressive=True); os.remove(png)
+                files[name + ".jpg"] = os.path.getsize(jpg)
+            except Exception:
+                files[name + ".png"] = os.path.getsize(png)
+    tparts, lines_out = [p for p in spec["parts"] if p.get("cues")], []
+    for p in tparts:
+        name = f"{lid}.vtt" if len(tparts) == 1 else f"{lid}-{slug(p['id'])}.vtt"
+        put(name, vtt(p["cues"]))
+        lines_out.append(f"## {p.get('title') or p['id']}\n")
+        sent = []                                  # join caption chunks back into whole sentences
+        for c in p["cues"]:
+            if sent and not re.search(r"[.!?:]['\u2019\u201d)]?$", sent[-1]): sent[-1] += " " + c["text"]
+            else: sent.append(c["text"])
+        lines_out += sent; lines_out.append("")
+    srcs = spec.get("sources") or []
+    if srcs:
+        lines_out.append("## Sources"); lines_out += [f"- {s.get('title','')}" + (f" ({s['date']})" if s.get("date") else "") + (f" {s['url']}" if s.get("url") else "") for s in srcs]
+    transcript = f"# {spec['title']}\n\n" + "\n".join(lines_out).strip() + "\n"
+    put(f"{lid}-transcript.txt", transcript)
+    if storyboard_path and os.path.exists(storyboard_path): put(f"{lid}-storyboard.md", src=storyboard_path)
+    if scorm_zip and os.path.exists(scorm_zip): put(f"{lid}-scorm-{os.path.basename(scorm_zip).split('SCORM ')[-1].replace('.zip','')}.zip", src=scorm_zip)
+    a = next((p for p in spec["parts"] if p["kind"] == "assessment"), None)
+    orient = (spec.get("settings") or {}).get("orientation", "auto")
+    title_sc = next((sc for p in spec["parts"] if p["kind"] == "film" for sc in p.get("scenes", []) if sc.get("kind") == "title"), {})
+    man = {"schema": "content-designer/lesson@1", "id": lid, "version": ver, "title": spec["title"], "kicker": spec.get("kicker", ""),
+           "summary": plain(spec.get("summary") or title_sc.get("sub") or ""), "audience": spec.get("audience", ""), "topics": spec.get("topics", []),
+           "language": spec.get("lang", "en-GB"), "format": lesson_format(spec), "minutes": lesson_minutes(spec),
+           "questions": min(a.get("draw", len(a.get("bank", []))), len(a.get("bank", []))) if a else 0, "passMark": a.get("passMark", 80) if a else None,
+           "orientation": "Phone first" if (orient == "portrait" or (spec.get("settings") or {}).get("phoneFirst")) else ("Landscape" if orient == "landscape" else "Any"),
+           "narrated": any(p.get("audio") for p in spec["parts"]), "captions": True, "owner": spec.get("owner", ""), "reviewDue": spec.get("reviewDue", ""),
+           "keyPoints": key_points(spec), "sources": [{"title": s.get("title", ""), "date": s.get("date", ""), "url": s.get("url", "")} for s in srcs],
+           "parts": [{"id": p["id"], "kind": p["kind"], "title": p.get("title", ""), "seconds": round(p.get("total", 0))} for p in spec["parts"]],
+           "files": {"page": f"{lid}.html", "player": f"{lid}.player.json", "source": f"{lid}.source.json", "posterLandscape": next((k for k in files if k.startswith("poster-landscape")), None), "posterPortrait": next((k for k in files if k.startswith("poster-portrait")), None),
+                     "transcript": f"{lid}-transcript.txt", "storyboard": f"{lid}-storyboard.md" if f"{lid}-storyboard.md" in files else None,
+                     "scorm": next((k for k in files if k.endswith(".zip")), None), "captions": [k for k in files if k.endswith(".vtt")]},
+           "transcript": transcript[:60000], "engine": ENGINE_VERSION, "built": datetime.date.today().isoformat()}
+    put("manifest.json", json.dumps(man, ensure_ascii=False, indent=1))
+    # the "Learning catalogue" row, keyed by column name; the publisher adds Status (default "In review")
+    folder = f"{library_path.rstrip('/')}/{lid}/v{ver}"
+    if not folder.startswith("/"): folder = "/" + folder
+    fpath = lambda k: f"{folder}/{man['files'][k]}" if man["files"].get(k) else ""
+    tx = transcript if len(transcript) <= 4000 else transcript[:3900].rsplit("\n", 1)[0] + "\n[Full transcript in the lesson folder]"
+    row = {"Title": man["title"], "LessonId": lid, "Version": ver, "Format": man["format"], "Summary": man["summary"][:4000],
+           "Audience": man["audience"][:255], "Topics": "; ".join(man["topics"])[:255], "Minutes": man["minutes"], "Questions": man["questions"],
+           "PassMark": man["passMark"] if man["passMark"] is not None else 0, "Orientation": man["orientation"], "Narrated": man["narrated"],
+           "Language": man["language"], "PlayerPath": fpath("player"), "LessonPath": fpath("page"), "PosterPath": fpath("posterLandscape"),
+           "PosterPortraitPath": fpath("posterPortrait"), "KeyPoints": "\n".join(man["keyPoints"])[:4000], "Transcript": tx,
+           "Sources": "\n".join(f"{s['title']}" + (f" ({s['date']})" if s.get("date") else "") + (f" {s['url']}" if s.get("url") else "") for s in man["sources"])[:4000],
+           "Owner": man["owner"][:255]}
+    if site_url:
+        from urllib.parse import quote
+        row["FolderUrl"] = site_url.rstrip("/") + quote(folder)
+    if man.get("reviewDue"): row["ReviewDue"] = man["reviewDue"] + "T00:00:00Z"
+    put("catalogue-row.json", json.dumps(row, ensure_ascii=False, indent=1))
+    return files
+
 # ------------------------------------------------------------------ main
 def main():
     ap = argparse.ArgumentParser()
@@ -663,6 +834,13 @@ def main():
     ap.add_argument("--scorm", choices=["1.2", "2004"]); ap.add_argument("--frames"); ap.add_argument("--check", action="store_true")
     ap.add_argument("--tts-script"); ap.add_argument("--script"); ap.add_argument("--quiet", action="store_true")
     ap.add_argument("--kbps", type=int, default=64, help="narration bit rate in kbps (AAC, mono)")
+    ap.add_argument("--package", help="folder for the publishing package (SharePoint and apps)")
+    ap.add_argument("--player-kit", dest="player_kit", help="folder for the app player module")
+    ap.add_argument("--site-url", dest="site_url", default="", help="SharePoint site the package will be published to (for the catalogue row)")
+    ap.add_argument("--library-path", dest="library_path", default="/Shared Documents/Learning content",
+                    help="site-relative folder that holds lessons; '/Documents/Learning content' on a personal (OneDrive) site")
+    if len(sys.argv) == 3 and sys.argv[1] == "--player-kit":
+        print("player module:", player_kit(sys.argv[2])); return
     if len(sys.argv) == 3 and sys.argv[1] == "--extract":
         page = open(sys.argv[2], encoding="utf-8").read()
         m = re.search(r'<script id="source" type="application/json">(.*?)</script>', page, re.S)
@@ -757,6 +935,7 @@ def main():
         setup_fonts()
         res = selftest(a.out)
         if res: print("self-test:", json.dumps(res["parts"]))
+    z = None
     if a.scorm:
         z = os.path.splitext(a.out)[0] + f" - SCORM {a.scorm}.zip"; scorm(a.out, spec, a.scorm, z)
         if a.check:
@@ -765,6 +944,9 @@ def main():
     if a.frames:
         sh = frames(a.out, spec, a.frames); print("frames:", len(glob.glob(os.path.join(a.frames, "*.png"))), "sheets:", sh)
     if sidecar_files: print("sidecars:", sidecar_files)
+    if a.package:
+        fl = package(a.out, spec, source, a.package, z, a.script, a.site_url, a.library_path); print("package:", a.package, "·", len(fl), "files ·", sum(fl.values()) // 1024, "KB")
+    if a.player_kit: print("player module:", player_kit(a.player_kit))
     for w in WARN: print("warning:", w)
     for i in INFO: print("note:", i)
     if ERR:

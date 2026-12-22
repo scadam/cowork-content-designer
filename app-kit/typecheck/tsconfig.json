@@ -1,0 +1,39 @@
+{
+  // Type-checks the kit on its own: run.sh adds the paths to React's types and runs tsc.
+  // Generated services and the Power Apps SDK are replaced by the stubs in ./stubs, whose
+  // shapes are copied from generated code. rootDirs lets '../generated/services/...' in
+  // src/lessons resolve to stubs/src/generated. Settings follow the Power Apps code app
+  // Vite template, plus noUncheckedIndexedAccess.
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "moduleDetection": "force",
+    "jsx": "react-jsx",
+    "noEmit": true,
+    "strict": true,
+    "skipLibCheck": false,
+    "types": [],
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "isolatedModules": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "noUncheckedSideEffectImports": true,
+    "rootDirs": ["../src", "./stubs/src"],
+    "paths": {
+      "@microsoft/power-apps/app": ["./stubs/power-apps-app.d.ts"],
+      "@microsoft/power-apps/data": ["./stubs/power-apps-data.d.ts"]
+    }
+  },
+  "files": [
+    "../content-designer-player.d.ts",
+    "../src/lessons/types.ts",
+    "../src/lessons/learningData.ts",
+    "../src/lessons/LessonPlayer.tsx",
+    "../src/lessons/LessonCatalogue.tsx"
+  ]
+}
