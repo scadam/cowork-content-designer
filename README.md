@@ -305,6 +305,7 @@ examples/vulnerable-customers/        module, explainer, walkthrough, SCORM pack
 examples/clear-desk/                  a module written in one run from a one-page policy
 guide/                                how an L&D team can use it, with a four-week pilot
 index.html                            the examples site
+site/                                 fonts, styles and pictures of the examples site and the guide
 ```
 
 ## Notices
