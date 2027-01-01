@@ -406,8 +406,11 @@ select {
   padding-bottom: 72px;
 }
 
-.hero .in > img {
+.hero .in > picture {
   align-self: end;
+}
+
+.hero .in > picture img {
   width: 122%;
   max-width: none;
   margin: 0 -22% -48px 0;
@@ -816,18 +819,141 @@ main {
 }
 
 @media (max-width: 860px) {
+  .bar {
+    gap: 12px;
+    min-height: 68px;
+  }
+
+  .brand {
+    font-size: 1rem;
+    line-height: 1.15;
+  }
+
+  .btn.small {
+    min-height: 44px;
+  }
+
+  .hero .actions .btn {
+    padding-inline: 20px;
+    font-size: 1rem;
+  }
+
+  .foot ul {
+    display: grid;
+    gap: 0;
+  }
+
+  .foot li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
   .hero .in {
     grid-template-columns: minmax(0, 1fr);
-    padding-block: 28px 0;
+    padding-block: 20px 0;
+  }
+
+  .hero .in > picture {
+    align-self: end;
+    height: 300px;
+    overflow: hidden;
+  }
+
+  .links {
+    gap: 0 20px;
+  }
+
+  .links a:not(.btn) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .links .btn {
+    flex: 1 0 100%;
+    min-height: 48px;
+    margin: 0 0 4px;
+  }
+
+  .contents a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .steps li,
+  .how li {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 0 16px;
+  }
+
+  .steps li::before {
+    grid-row: span 2;
+    margin: 0;
+  }
+
+  /* Each row of a table becomes a short list, with the name of the column above its words */
+  .table {
+    overflow: visible;
+  }
+
+  table {
+    min-width: 0;
+  }
+
+  table,
+  tbody,
+  tr,
+  .text :is(th, td),
+  :is(th, td) {
+    display: block;
+    width: auto;
+  }
+
+  th[scope="row"],
+  .text :is(th, td):first-child {
+    width: auto;
+    font-size: 1.1rem;
+  }
+
+  .text td:not([data-column]):last-child {
+    margin-top: 4px;
+  }
+
+  tr {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .text :is(th, td),
+  :is(th, td) {
+    padding: 0;
+    border: 0;
+  }
+
+  thead,
+  .columns {
+    display: none;
+  }
+
+  td[data-column]::before {
+    display: block;
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 400;
+    content: attr(data-column);
   }
 
   .hero .in > div {
     padding-bottom: 0;
   }
 
-  .hero .in > img {
-    width: 100%;
-    margin: 0 0 -20%;
+  .hero .in > picture img {
+    width: 270px;
+    margin: 0 auto;
   }
 
   .guide-head .in {
